@@ -1,0 +1,5059 @@
+{
+  "source": "N.01.R1_V0Set_2025-07-10_2026-02-15.json",
+  "criterion": {
+    "G1_V0Set": 157.3,
+    "G2_V0Set": 191.6,
+    "G3_V0Set": 257.2,
+    "G4_V0Set": 289.4,
+    "minimum_duration_minutes": 20.0
+  },
+  "intervals": [
+    {
+      "index": 0,
+      "start_time": 1752120000.0,
+      "end_time": 1752126600.0,
+      "reference_time": 1752123300.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 1,
+      "start_time": 1752132900.0,
+      "end_time": 1752135600.0,
+      "reference_time": 1752134100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 2,
+      "start_time": 1752142500.0,
+      "end_time": 1752148200.0,
+      "reference_time": 1752145200.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 3,
+      "start_time": 1752156300.0,
+      "end_time": 1752197700.0,
+      "reference_time": 1752177000.0,
+      "duration_minutes": 690.0
+    },
+    {
+      "index": 4,
+      "start_time": 1752205500.0,
+      "end_time": 1752208200.0,
+      "reference_time": 1752206700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 5,
+      "start_time": 1752230100.0,
+      "end_time": 1752232800.0,
+      "reference_time": 1752231300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 6,
+      "start_time": 1752255000.0,
+      "end_time": 1752263700.0,
+      "reference_time": 1752259200.0,
+      "duration_minutes": 145.0
+    },
+    {
+      "index": 7,
+      "start_time": 1752265500.0,
+      "end_time": 1752270000.0,
+      "reference_time": 1752267600.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 8,
+      "start_time": 1752291900.0,
+      "end_time": 1752294600.0,
+      "reference_time": 1752293100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 9,
+      "start_time": 1752316800.0,
+      "end_time": 1752321000.0,
+      "reference_time": 1752318900.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 10,
+      "start_time": 1752342900.0,
+      "end_time": 1752345900.0,
+      "reference_time": 1752344400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 11,
+      "start_time": 1752358800.0,
+      "end_time": 1752360900.0,
+      "reference_time": 1752359700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 12,
+      "start_time": 1752382800.0,
+      "end_time": 1752385200.0,
+      "reference_time": 1752384000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 13,
+      "start_time": 1752402000.0,
+      "end_time": 1752406500.0,
+      "reference_time": 1752404100.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 14,
+      "start_time": 1752408900.0,
+      "end_time": 1752412800.0,
+      "reference_time": 1752410700.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 15,
+      "start_time": 1752421500.0,
+      "end_time": 1752427200.0,
+      "reference_time": 1752424200.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 16,
+      "start_time": 1752440700.0,
+      "end_time": 1752443700.0,
+      "reference_time": 1752442200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 17,
+      "start_time": 1752447600.0,
+      "end_time": 1752450900.0,
+      "reference_time": 1752449100.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 18,
+      "start_time": 1752472500.0,
+      "end_time": 1752475200.0,
+      "reference_time": 1752473700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 19,
+      "start_time": 1752501000.0,
+      "end_time": 1752506400.0,
+      "reference_time": 1752503700.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 20,
+      "start_time": 1752524100.0,
+      "end_time": 1752534900.0,
+      "reference_time": 1752529500.0,
+      "duration_minutes": 180.0
+    },
+    {
+      "index": 21,
+      "start_time": 1752556500.0,
+      "end_time": 1752559200.0,
+      "reference_time": 1752557700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 22,
+      "start_time": 1752582900.0,
+      "end_time": 1752585900.0,
+      "reference_time": 1752584400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 23,
+      "start_time": 1752611100.0,
+      "end_time": 1752619500.0,
+      "reference_time": 1752615300.0,
+      "duration_minutes": 140.0
+    },
+    {
+      "index": 24,
+      "start_time": 1752642000.0,
+      "end_time": 1752653100.0,
+      "reference_time": 1752647400.0,
+      "duration_minutes": 185.0
+    },
+    {
+      "index": 25,
+      "start_time": 1752654300.0,
+      "end_time": 1752657000.0,
+      "reference_time": 1752655500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 26,
+      "start_time": 1752667500.0,
+      "end_time": 1752669600.0,
+      "reference_time": 1752668400.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 27,
+      "start_time": 1752675600.0,
+      "end_time": 1752687600.0,
+      "reference_time": 1752681600.0,
+      "duration_minutes": 200.0
+    },
+    {
+      "index": 28,
+      "start_time": 1752761400.0,
+      "end_time": 1752762600.0,
+      "reference_time": 1752762000.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 29,
+      "start_time": 1752768600.0,
+      "end_time": 1752774600.0,
+      "reference_time": 1752771600.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 30,
+      "start_time": 1752777900.0,
+      "end_time": 1752781800.0,
+      "reference_time": 1752779700.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 31,
+      "start_time": 1752797100.0,
+      "end_time": 1752805200.0,
+      "reference_time": 1752801000.0,
+      "duration_minutes": 135.0
+    },
+    {
+      "index": 32,
+      "start_time": 1752835500.0,
+      "end_time": 1752839100.0,
+      "reference_time": 1752837300.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 33,
+      "start_time": 1752840300.0,
+      "end_time": 1752843900.0,
+      "reference_time": 1752842100.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 34,
+      "start_time": 1752876600.0,
+      "end_time": 1752882900.0,
+      "reference_time": 1752879600.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 35,
+      "start_time": 1752904200.0,
+      "end_time": 1752907500.0,
+      "reference_time": 1752905700.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 36,
+      "start_time": 1752929700.0,
+      "end_time": 1752932400.0,
+      "reference_time": 1752930900.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 37,
+      "start_time": 1752955200.0,
+      "end_time": 1752959700.0,
+      "reference_time": 1752957300.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 38,
+      "start_time": 1752980400.0,
+      "end_time": 1752990300.0,
+      "reference_time": 1752985200.0,
+      "duration_minutes": 165.0
+    },
+    {
+      "index": 39,
+      "start_time": 1752992100.0,
+      "end_time": 1752996900.0,
+      "reference_time": 1752994500.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 40,
+      "start_time": 1753018200.0,
+      "end_time": 1753020600.0,
+      "reference_time": 1753019400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 41,
+      "start_time": 1753026900.0,
+      "end_time": 1753029000.0,
+      "reference_time": 1753027800.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 42,
+      "start_time": 1753051200.0,
+      "end_time": 1753054500.0,
+      "reference_time": 1753052700.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 43,
+      "start_time": 1753076400.0,
+      "end_time": 1753080000.0,
+      "reference_time": 1753078200.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 44,
+      "start_time": 1753104300.0,
+      "end_time": 1753105500.0,
+      "reference_time": 1753104900.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 45,
+      "start_time": 1753111800.0,
+      "end_time": 1753114200.0,
+      "reference_time": 1753113000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 46,
+      "start_time": 1753136400.0,
+      "end_time": 1753149900.0,
+      "reference_time": 1753143000.0,
+      "duration_minutes": 225.0
+    },
+    {
+      "index": 47,
+      "start_time": 1753160100.0,
+      "end_time": 1753164000.0,
+      "reference_time": 1753161900.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 48,
+      "start_time": 1753165500.0,
+      "end_time": 1753167600.0,
+      "reference_time": 1753166400.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 49,
+      "start_time": 1753189500.0,
+      "end_time": 1753193400.0,
+      "reference_time": 1753191300.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 50,
+      "start_time": 1753196700.0,
+      "end_time": 1753200300.0,
+      "reference_time": 1753198500.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 51,
+      "start_time": 1753203600.0,
+      "end_time": 1753206900.0,
+      "reference_time": 1753205100.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 52,
+      "start_time": 1753222800.0,
+      "end_time": 1753229100.0,
+      "reference_time": 1753225800.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 53,
+      "start_time": 1753251300.0,
+      "end_time": 1753254600.0,
+      "reference_time": 1753252800.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 54,
+      "start_time": 1753271400.0,
+      "end_time": 1753318200.0,
+      "reference_time": 1753294800.0,
+      "duration_minutes": 780.0
+    },
+    {
+      "index": 55,
+      "start_time": 1753328400.0,
+      "end_time": 1753332600.0,
+      "reference_time": 1753330500.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 56,
+      "start_time": 1753354800.0,
+      "end_time": 1753358100.0,
+      "reference_time": 1753356300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 57,
+      "start_time": 1753379700.0,
+      "end_time": 1753387500.0,
+      "reference_time": 1753383600.0,
+      "duration_minutes": 130.0
+    },
+    {
+      "index": 58,
+      "start_time": 1753392300.0,
+      "end_time": 1753395600.0,
+      "reference_time": 1753393800.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 59,
+      "start_time": 1753396500.0,
+      "end_time": 1753400700.0,
+      "reference_time": 1753398600.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 60,
+      "start_time": 1753419900.0,
+      "end_time": 1753425600.0,
+      "reference_time": 1753422600.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 61,
+      "start_time": 1753447800.0,
+      "end_time": 1753450500.0,
+      "reference_time": 1753449000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 62,
+      "start_time": 1753461900.0,
+      "end_time": 1753464300.0,
+      "reference_time": 1753463100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 63,
+      "start_time": 1753496400.0,
+      "end_time": 1753506300.0,
+      "reference_time": 1753501200.0,
+      "duration_minutes": 165.0
+    },
+    {
+      "index": 64,
+      "start_time": 1753533600.0,
+      "end_time": 1753536300.0,
+      "reference_time": 1753534800.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 65,
+      "start_time": 1753561500.0,
+      "end_time": 1753565100.0,
+      "reference_time": 1753563300.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 66,
+      "start_time": 1753587000.0,
+      "end_time": 1753589700.0,
+      "reference_time": 1753588200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 67,
+      "start_time": 1753627800.0,
+      "end_time": 1753634700.0,
+      "reference_time": 1753631100.0,
+      "duration_minutes": 115.0
+    },
+    {
+      "index": 68,
+      "start_time": 1753646700.0,
+      "end_time": 1753649400.0,
+      "reference_time": 1753647900.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 69,
+      "start_time": 1753653300.0,
+      "end_time": 1753655100.0,
+      "reference_time": 1753654200.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 70,
+      "start_time": 1753677000.0,
+      "end_time": 1753679400.0,
+      "reference_time": 1753678200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 71,
+      "start_time": 1753701300.0,
+      "end_time": 1753704000.0,
+      "reference_time": 1753702500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 72,
+      "start_time": 1753722600.0,
+      "end_time": 1753724700.0,
+      "reference_time": 1753723500.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 73,
+      "start_time": 1753746600.0,
+      "end_time": 1753750800.0,
+      "reference_time": 1753748700.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 74,
+      "start_time": 1753752000.0,
+      "end_time": 1753755000.0,
+      "reference_time": 1753753500.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 75,
+      "start_time": 1753777200.0,
+      "end_time": 1753780200.0,
+      "reference_time": 1753778700.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 76,
+      "start_time": 1753802400.0,
+      "end_time": 1753805100.0,
+      "reference_time": 1753803600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 77,
+      "start_time": 1753811100.0,
+      "end_time": 1753817100.0,
+      "reference_time": 1753814100.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 78,
+      "start_time": 1753818600.0,
+      "end_time": 1753823700.0,
+      "reference_time": 1753821000.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 79,
+      "start_time": 1753834500.0,
+      "end_time": 1753838100.0,
+      "reference_time": 1753836300.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 80,
+      "start_time": 1753860300.0,
+      "end_time": 1753862700.0,
+      "reference_time": 1753861500.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 81,
+      "start_time": 1753869900.0,
+      "end_time": 1753893300.0,
+      "reference_time": 1753881600.0,
+      "duration_minutes": 390.0
+    },
+    {
+      "index": 82,
+      "start_time": 1753895100.0,
+      "end_time": 1753901700.0,
+      "reference_time": 1753898400.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 83,
+      "start_time": 1753904400.0,
+      "end_time": 1753922700.0,
+      "reference_time": 1753913400.0,
+      "duration_minutes": 305.0
+    },
+    {
+      "index": 84,
+      "start_time": 1753933200.0,
+      "end_time": 1753938600.0,
+      "reference_time": 1753935900.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 85,
+      "start_time": 1753960500.0,
+      "end_time": 1753963200.0,
+      "reference_time": 1753961700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 86,
+      "start_time": 1753985700.0,
+      "end_time": 1753988700.0,
+      "reference_time": 1753987200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 87,
+      "start_time": 1754002800.0,
+      "end_time": 1754006400.0,
+      "reference_time": 1754004600.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 88,
+      "start_time": 1754010900.0,
+      "end_time": 1754013600.0,
+      "reference_time": 1754012100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 89,
+      "start_time": 1754035200.0,
+      "end_time": 1754038800.0,
+      "reference_time": 1754037000.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 90,
+      "start_time": 1754060700.0,
+      "end_time": 1754067300.0,
+      "reference_time": 1754064000.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 91,
+      "start_time": 1754089200.0,
+      "end_time": 1754092800.0,
+      "reference_time": 1754091000.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 92,
+      "start_time": 1754094300.0,
+      "end_time": 1754100600.0,
+      "reference_time": 1754097300.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 93,
+      "start_time": 1754102700.0,
+      "end_time": 1754107500.0,
+      "reference_time": 1754105100.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 94,
+      "start_time": 1754111400.0,
+      "end_time": 1754113500.0,
+      "reference_time": 1754112300.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 95,
+      "start_time": 1754139300.0,
+      "end_time": 1754143200.0,
+      "reference_time": 1754141100.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 96,
+      "start_time": 1754164800.0,
+      "end_time": 1754170200.0,
+      "reference_time": 1754167500.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 97,
+      "start_time": 1754191800.0,
+      "end_time": 1754194500.0,
+      "reference_time": 1754193000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 98,
+      "start_time": 1754219100.0,
+      "end_time": 1754221800.0,
+      "reference_time": 1754220300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 99,
+      "start_time": 1754256000.0,
+      "end_time": 1754261100.0,
+      "reference_time": 1754258400.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 100,
+      "start_time": 1754271600.0,
+      "end_time": 1754277000.0,
+      "reference_time": 1754274300.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 101,
+      "start_time": 1754313600.0,
+      "end_time": 1754315400.0,
+      "reference_time": 1754314500.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 102,
+      "start_time": 1754331600.0,
+      "end_time": 1754342400.0,
+      "reference_time": 1754337000.0,
+      "duration_minutes": 180.0
+    },
+    {
+      "index": 103,
+      "start_time": 1754364300.0,
+      "end_time": 1754367000.0,
+      "reference_time": 1754365500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 104,
+      "start_time": 1754388900.0,
+      "end_time": 1754391600.0,
+      "reference_time": 1754390100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 105,
+      "start_time": 1754399100.0,
+      "end_time": 1754401500.0,
+      "reference_time": 1754400300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 106,
+      "start_time": 1754417100.0,
+      "end_time": 1754425500.0,
+      "reference_time": 1754421300.0,
+      "duration_minutes": 140.0
+    },
+    {
+      "index": 107,
+      "start_time": 1754429700.0,
+      "end_time": 1754434800.0,
+      "reference_time": 1754432100.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 108,
+      "start_time": 1754459400.0,
+      "end_time": 1754462100.0,
+      "reference_time": 1754460600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 109,
+      "start_time": 1754481000.0,
+      "end_time": 1754496900.0,
+      "reference_time": 1754488800.0,
+      "duration_minutes": 265.0
+    },
+    {
+      "index": 110,
+      "start_time": 1754499600.0,
+      "end_time": 1754501400.0,
+      "reference_time": 1754500500.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 111,
+      "start_time": 1754502000.0,
+      "end_time": 1754509500.0,
+      "reference_time": 1754505600.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 112,
+      "start_time": 1754511300.0,
+      "end_time": 1754512500.0,
+      "reference_time": 1754511900.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 113,
+      "start_time": 1754515200.0,
+      "end_time": 1754517000.0,
+      "reference_time": 1754516100.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 114,
+      "start_time": 1754517600.0,
+      "end_time": 1754519100.0,
+      "reference_time": 1754518200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 115,
+      "start_time": 1754520000.0,
+      "end_time": 1754526900.0,
+      "reference_time": 1754523300.0,
+      "duration_minutes": 115.0
+    },
+    {
+      "index": 116,
+      "start_time": 1754527800.0,
+      "end_time": 1754529000.0,
+      "reference_time": 1754528400.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 117,
+      "start_time": 1754529600.0,
+      "end_time": 1754532600.0,
+      "reference_time": 1754531100.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 118,
+      "start_time": 1754534700.0,
+      "end_time": 1754538000.0,
+      "reference_time": 1754536200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 119,
+      "start_time": 1754560200.0,
+      "end_time": 1754561700.0,
+      "reference_time": 1754560800.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 120,
+      "start_time": 1754562300.0,
+      "end_time": 1754565900.0,
+      "reference_time": 1754564100.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 121,
+      "start_time": 1754588100.0,
+      "end_time": 1754589600.0,
+      "reference_time": 1754588700.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 122,
+      "start_time": 1754612700.0,
+      "end_time": 1754615100.0,
+      "reference_time": 1754613900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 123,
+      "start_time": 1754637900.0,
+      "end_time": 1754640300.0,
+      "reference_time": 1754639100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 124,
+      "start_time": 1754662800.0,
+      "end_time": 1754673000.0,
+      "reference_time": 1754667900.0,
+      "duration_minutes": 170.0
+    },
+    {
+      "index": 125,
+      "start_time": 1754674200.0,
+      "end_time": 1754676600.0,
+      "reference_time": 1754675400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 126,
+      "start_time": 1754708700.0,
+      "end_time": 1754711400.0,
+      "reference_time": 1754709900.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 127,
+      "start_time": 1754733300.0,
+      "end_time": 1754734500.0,
+      "reference_time": 1754733900.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 128,
+      "start_time": 1754735100.0,
+      "end_time": 1754736600.0,
+      "reference_time": 1754735700.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 129,
+      "start_time": 1754760300.0,
+      "end_time": 1754763900.0,
+      "reference_time": 1754762100.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 130,
+      "start_time": 1754767500.0,
+      "end_time": 1754769900.0,
+      "reference_time": 1754768700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 131,
+      "start_time": 1754772300.0,
+      "end_time": 1754775300.0,
+      "reference_time": 1754773800.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 132,
+      "start_time": 1754794800.0,
+      "end_time": 1754797500.0,
+      "reference_time": 1754796000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 133,
+      "start_time": 1754819100.0,
+      "end_time": 1754821500.0,
+      "reference_time": 1754820300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 134,
+      "start_time": 1754829600.0,
+      "end_time": 1754831100.0,
+      "reference_time": 1754830200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 135,
+      "start_time": 1754856300.0,
+      "end_time": 1754857800.0,
+      "reference_time": 1754856900.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 136,
+      "start_time": 1754879400.0,
+      "end_time": 1754882100.0,
+      "reference_time": 1754880600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 137,
+      "start_time": 1754903700.0,
+      "end_time": 1754909400.0,
+      "reference_time": 1754906400.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 138,
+      "start_time": 1754918400.0,
+      "end_time": 1754919600.0,
+      "reference_time": 1754919000.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 139,
+      "start_time": 1754920200.0,
+      "end_time": 1754925000.0,
+      "reference_time": 1754922600.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 140,
+      "start_time": 1754934600.0,
+      "end_time": 1754936400.0,
+      "reference_time": 1754935500.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 141,
+      "start_time": 1754937000.0,
+      "end_time": 1754939400.0,
+      "reference_time": 1754938200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 142,
+      "start_time": 1754963400.0,
+      "end_time": 1754964900.0,
+      "reference_time": 1754964000.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 143,
+      "start_time": 1754986800.0,
+      "end_time": 1754989500.0,
+      "reference_time": 1754988000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 144,
+      "start_time": 1755013200.0,
+      "end_time": 1755015600.0,
+      "reference_time": 1755014400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 145,
+      "start_time": 1755025800.0,
+      "end_time": 1755028800.0,
+      "reference_time": 1755027300.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 146,
+      "start_time": 1755051900.0,
+      "end_time": 1755053100.0,
+      "reference_time": 1755052500.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 147,
+      "start_time": 1755069000.0,
+      "end_time": 1755070800.0,
+      "reference_time": 1755069900.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 148,
+      "start_time": 1755087900.0,
+      "end_time": 1755090900.0,
+      "reference_time": 1755089400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 149,
+      "start_time": 1755095100.0,
+      "end_time": 1755098400.0,
+      "reference_time": 1755096600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 150,
+      "start_time": 1755099000.0,
+      "end_time": 1755107100.0,
+      "reference_time": 1755102900.0,
+      "duration_minutes": 135.0
+    },
+    {
+      "index": 151,
+      "start_time": 1755113400.0,
+      "end_time": 1755120000.0,
+      "reference_time": 1755116700.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 152,
+      "start_time": 1755213600.0,
+      "end_time": 1755218400.0,
+      "reference_time": 1755216000.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 153,
+      "start_time": 1755219000.0,
+      "end_time": 1755221400.0,
+      "reference_time": 1755220200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 154,
+      "start_time": 1755223200.0,
+      "end_time": 1755234600.0,
+      "reference_time": 1755228900.0,
+      "duration_minutes": 190.0
+    },
+    {
+      "index": 155,
+      "start_time": 1755235200.0,
+      "end_time": 1755259800.0,
+      "reference_time": 1755247500.0,
+      "duration_minutes": 410.0
+    },
+    {
+      "index": 156,
+      "start_time": 1755286500.0,
+      "end_time": 1755287700.0,
+      "reference_time": 1755287100.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 157,
+      "start_time": 1755291900.0,
+      "end_time": 1755294000.0,
+      "reference_time": 1755292800.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 158,
+      "start_time": 1755316500.0,
+      "end_time": 1755318900.0,
+      "reference_time": 1755317700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 159,
+      "start_time": 1755331200.0,
+      "end_time": 1755333300.0,
+      "reference_time": 1755332100.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 160,
+      "start_time": 1755336000.0,
+      "end_time": 1755338400.0,
+      "reference_time": 1755337200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 161,
+      "start_time": 1755360300.0,
+      "end_time": 1755361800.0,
+      "reference_time": 1755360900.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 162,
+      "start_time": 1755385200.0,
+      "end_time": 1755389400.0,
+      "reference_time": 1755387300.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 163,
+      "start_time": 1755390000.0,
+      "end_time": 1755392100.0,
+      "reference_time": 1755390900.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 164,
+      "start_time": 1755414000.0,
+      "end_time": 1755416700.0,
+      "reference_time": 1755415200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 165,
+      "start_time": 1755431100.0,
+      "end_time": 1755432300.0,
+      "reference_time": 1755431700.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 166,
+      "start_time": 1755454500.0,
+      "end_time": 1755460200.0,
+      "reference_time": 1755457200.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 167,
+      "start_time": 1755482100.0,
+      "end_time": 1755484800.0,
+      "reference_time": 1755483300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 168,
+      "start_time": 1755508200.0,
+      "end_time": 1755510600.0,
+      "reference_time": 1755509400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 169,
+      "start_time": 1755532500.0,
+      "end_time": 1755535800.0,
+      "reference_time": 1755534000.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 170,
+      "start_time": 1755557700.0,
+      "end_time": 1755559500.0,
+      "reference_time": 1755558600.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 171,
+      "start_time": 1755582300.0,
+      "end_time": 1755584700.0,
+      "reference_time": 1755583500.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 172,
+      "start_time": 1755606600.0,
+      "end_time": 1755609000.0,
+      "reference_time": 1755607800.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 173,
+      "start_time": 1755630900.0,
+      "end_time": 1755632400.0,
+      "reference_time": 1755631500.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 174,
+      "start_time": 1755655500.0,
+      "end_time": 1755658200.0,
+      "reference_time": 1755656700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 175,
+      "start_time": 1755672900.0,
+      "end_time": 1755675600.0,
+      "reference_time": 1755674100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 176,
+      "start_time": 1755690900.0,
+      "end_time": 1755699000.0,
+      "reference_time": 1755694800.0,
+      "duration_minutes": 135.0
+    },
+    {
+      "index": 177,
+      "start_time": 1755699600.0,
+      "end_time": 1755709200.0,
+      "reference_time": 1755704400.0,
+      "duration_minutes": 160.0
+    },
+    {
+      "index": 178,
+      "start_time": 1755709800.0,
+      "end_time": 1755712800.0,
+      "reference_time": 1755711300.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 179,
+      "start_time": 1755713700.0,
+      "end_time": 1755721500.0,
+      "reference_time": 1755717600.0,
+      "duration_minutes": 130.0
+    },
+    {
+      "index": 180,
+      "start_time": 1755722100.0,
+      "end_time": 1755750900.0,
+      "reference_time": 1755736500.0,
+      "duration_minutes": 480.0
+    },
+    {
+      "index": 181,
+      "start_time": 1755770700.0,
+      "end_time": 1755773100.0,
+      "reference_time": 1755771900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 182,
+      "start_time": 1755778500.0,
+      "end_time": 1755780300.0,
+      "reference_time": 1755779400.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 183,
+      "start_time": 1755787200.0,
+      "end_time": 1755789900.0,
+      "reference_time": 1755788400.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 184,
+      "start_time": 1755790500.0,
+      "end_time": 1755792300.0,
+      "reference_time": 1755791400.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 185,
+      "start_time": 1755804000.0,
+      "end_time": 1755806400.0,
+      "reference_time": 1755805200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 186,
+      "start_time": 1755815400.0,
+      "end_time": 1755818100.0,
+      "reference_time": 1755816600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 187,
+      "start_time": 1755840000.0,
+      "end_time": 1755843300.0,
+      "reference_time": 1755841500.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 188,
+      "start_time": 1755865200.0,
+      "end_time": 1755866700.0,
+      "reference_time": 1755865800.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 189,
+      "start_time": 1755879300.0,
+      "end_time": 1755886500.0,
+      "reference_time": 1755882900.0,
+      "duration_minutes": 120.0
+    },
+    {
+      "index": 190,
+      "start_time": 1755908100.0,
+      "end_time": 1755912600.0,
+      "reference_time": 1755910200.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 191,
+      "start_time": 1755924600.0,
+      "end_time": 1755926100.0,
+      "reference_time": 1755925200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 192,
+      "start_time": 1755940800.0,
+      "end_time": 1755943200.0,
+      "reference_time": 1755942000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 193,
+      "start_time": 1755962100.0,
+      "end_time": 1755964200.0,
+      "reference_time": 1755963000.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 194,
+      "start_time": 1755982800.0,
+      "end_time": 1755988200.0,
+      "reference_time": 1755985500.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 195,
+      "start_time": 1756010100.0,
+      "end_time": 1756014000.0,
+      "reference_time": 1756011900.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 196,
+      "start_time": 1756036200.0,
+      "end_time": 1756038300.0,
+      "reference_time": 1756037100.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 197,
+      "start_time": 1756061100.0,
+      "end_time": 1756065000.0,
+      "reference_time": 1756062900.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 198,
+      "start_time": 1756088100.0,
+      "end_time": 1756091400.0,
+      "reference_time": 1756089600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 199,
+      "start_time": 1756111200.0,
+      "end_time": 1756113300.0,
+      "reference_time": 1756112100.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 200,
+      "start_time": 1756178400.0,
+      "end_time": 1756182300.0,
+      "reference_time": 1756180200.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 201,
+      "start_time": 1756203900.0,
+      "end_time": 1756206300.0,
+      "reference_time": 1756205100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 202,
+      "start_time": 1756323000.0,
+      "end_time": 1756337700.0,
+      "reference_time": 1756330200.0,
+      "duration_minutes": 245.0
+    },
+    {
+      "index": 203,
+      "start_time": 1757011200.0,
+      "end_time": 1757013000.0,
+      "reference_time": 1757012100.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 204,
+      "start_time": 1757116500.0,
+      "end_time": 1757119500.0,
+      "reference_time": 1757118000.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 205,
+      "start_time": 1757121000.0,
+      "end_time": 1757122500.0,
+      "reference_time": 1757121600.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 206,
+      "start_time": 1757123100.0,
+      "end_time": 1757124600.0,
+      "reference_time": 1757123700.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 207,
+      "start_time": 1757125200.0,
+      "end_time": 1757127900.0,
+      "reference_time": 1757126400.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 208,
+      "start_time": 1757129700.0,
+      "end_time": 1757131800.0,
+      "reference_time": 1757130600.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 209,
+      "start_time": 1757379900.0,
+      "end_time": 1757381400.0,
+      "reference_time": 1757380500.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 210,
+      "start_time": 1757382000.0,
+      "end_time": 1757383200.0,
+      "reference_time": 1757382600.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 211,
+      "start_time": 1757383800.0,
+      "end_time": 1757387100.0,
+      "reference_time": 1757385300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 212,
+      "start_time": 1757387700.0,
+      "end_time": 1757394000.0,
+      "reference_time": 1757390700.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 213,
+      "start_time": 1757404200.0,
+      "end_time": 1757410500.0,
+      "reference_time": 1757407200.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 214,
+      "start_time": 1757467500.0,
+      "end_time": 1757469900.0,
+      "reference_time": 1757468700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 215,
+      "start_time": 1757470500.0,
+      "end_time": 1757473500.0,
+      "reference_time": 1757472000.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 216,
+      "start_time": 1757474100.0,
+      "end_time": 1757476800.0,
+      "reference_time": 1757475300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 217,
+      "start_time": 1757477400.0,
+      "end_time": 1757483400.0,
+      "reference_time": 1757480400.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 218,
+      "start_time": 1757511000.0,
+      "end_time": 1757513700.0,
+      "reference_time": 1757512200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 219,
+      "start_time": 1757535600.0,
+      "end_time": 1757539200.0,
+      "reference_time": 1757537400.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 220,
+      "start_time": 1757562600.0,
+      "end_time": 1757565000.0,
+      "reference_time": 1757563800.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 221,
+      "start_time": 1757565600.0,
+      "end_time": 1757567100.0,
+      "reference_time": 1757566200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 222,
+      "start_time": 1757587200.0,
+      "end_time": 1757588400.0,
+      "reference_time": 1757587800.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 223,
+      "start_time": 1757611500.0,
+      "end_time": 1757613900.0,
+      "reference_time": 1757612700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 224,
+      "start_time": 1757616000.0,
+      "end_time": 1757618700.0,
+      "reference_time": 1757617200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 225,
+      "start_time": 1757621700.0,
+      "end_time": 1757626200.0,
+      "reference_time": 1757623800.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 226,
+      "start_time": 1757648100.0,
+      "end_time": 1757650500.0,
+      "reference_time": 1757649300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 227,
+      "start_time": 1757673900.0,
+      "end_time": 1757679000.0,
+      "reference_time": 1757676300.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 228,
+      "start_time": 1757700900.0,
+      "end_time": 1757703300.0,
+      "reference_time": 1757702100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 229,
+      "start_time": 1757703900.0,
+      "end_time": 1757710200.0,
+      "reference_time": 1757706900.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 230,
+      "start_time": 1757732100.0,
+      "end_time": 1757740200.0,
+      "reference_time": 1757736000.0,
+      "duration_minutes": 135.0
+    },
+    {
+      "index": 231,
+      "start_time": 1757763000.0,
+      "end_time": 1757765100.0,
+      "reference_time": 1757763900.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 232,
+      "start_time": 1757765700.0,
+      "end_time": 1757766900.0,
+      "reference_time": 1757766300.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 233,
+      "start_time": 1757788500.0,
+      "end_time": 1757790900.0,
+      "reference_time": 1757789700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 234,
+      "start_time": 1757813100.0,
+      "end_time": 1757815800.0,
+      "reference_time": 1757814300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 235,
+      "start_time": 1757837400.0,
+      "end_time": 1757840100.0,
+      "reference_time": 1757838600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 236,
+      "start_time": 1757847600.0,
+      "end_time": 1757848800.0,
+      "reference_time": 1757848200.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 237,
+      "start_time": 1757850900.0,
+      "end_time": 1757858700.0,
+      "reference_time": 1757854800.0,
+      "duration_minutes": 130.0
+    },
+    {
+      "index": 238,
+      "start_time": 1757864100.0,
+      "end_time": 1757866200.0,
+      "reference_time": 1757865000.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 239,
+      "start_time": 1757888400.0,
+      "end_time": 1757891100.0,
+      "reference_time": 1757889600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 240,
+      "start_time": 1757939700.0,
+      "end_time": 1757942700.0,
+      "reference_time": 1757941200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 241,
+      "start_time": 1757964600.0,
+      "end_time": 1757967300.0,
+      "reference_time": 1757965800.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 242,
+      "start_time": 1757978400.0,
+      "end_time": 1757982900.0,
+      "reference_time": 1757980500.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 243,
+      "start_time": 1757983800.0,
+      "end_time": 1757985900.0,
+      "reference_time": 1757984700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 244,
+      "start_time": 1758007800.0,
+      "end_time": 1758010500.0,
+      "reference_time": 1758009000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 245,
+      "start_time": 1758031800.0,
+      "end_time": 1758035100.0,
+      "reference_time": 1758033300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 246,
+      "start_time": 1758035700.0,
+      "end_time": 1758043200.0,
+      "reference_time": 1758039300.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 247,
+      "start_time": 1758043800.0,
+      "end_time": 1758045000.0,
+      "reference_time": 1758044400.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 248,
+      "start_time": 1758067200.0,
+      "end_time": 1758069600.0,
+      "reference_time": 1758068400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 249,
+      "start_time": 1758235800.0,
+      "end_time": 1758237600.0,
+      "reference_time": 1758236700.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 250,
+      "start_time": 1758272100.0,
+      "end_time": 1758276600.0,
+      "reference_time": 1758274200.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 251,
+      "start_time": 1758297600.0,
+      "end_time": 1758300000.0,
+      "reference_time": 1758298800.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 252,
+      "start_time": 1758300600.0,
+      "end_time": 1758306000.0,
+      "reference_time": 1758303300.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 253,
+      "start_time": 1758327900.0,
+      "end_time": 1758329400.0,
+      "reference_time": 1758328500.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 254,
+      "start_time": 1758330000.0,
+      "end_time": 1758335700.0,
+      "reference_time": 1758332700.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 255,
+      "start_time": 1758336900.0,
+      "end_time": 1758341700.0,
+      "reference_time": 1758339300.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 256,
+      "start_time": 1758364200.0,
+      "end_time": 1758366600.0,
+      "reference_time": 1758365400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 257,
+      "start_time": 1758390600.0,
+      "end_time": 1758397500.0,
+      "reference_time": 1758393900.0,
+      "duration_minutes": 115.0
+    },
+    {
+      "index": 258,
+      "start_time": 1758419700.0,
+      "end_time": 1758422400.0,
+      "reference_time": 1758420900.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 259,
+      "start_time": 1758447000.0,
+      "end_time": 1758450000.0,
+      "reference_time": 1758448500.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 260,
+      "start_time": 1758471600.0,
+      "end_time": 1758474000.0,
+      "reference_time": 1758472800.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 261,
+      "start_time": 1758501600.0,
+      "end_time": 1758503100.0,
+      "reference_time": 1758502200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 262,
+      "start_time": 1758529800.0,
+      "end_time": 1758533100.0,
+      "reference_time": 1758531300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 263,
+      "start_time": 1758609900.0,
+      "end_time": 1758611100.0,
+      "reference_time": 1758610500.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 264,
+      "start_time": 1758634800.0,
+      "end_time": 1758636300.0,
+      "reference_time": 1758635400.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 265,
+      "start_time": 1758646800.0,
+      "end_time": 1758648900.0,
+      "reference_time": 1758647700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 266,
+      "start_time": 1758672300.0,
+      "end_time": 1758676800.0,
+      "reference_time": 1758674400.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 267,
+      "start_time": 1758698400.0,
+      "end_time": 1758701100.0,
+      "reference_time": 1758699600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 268,
+      "start_time": 1758723600.0,
+      "end_time": 1758728100.0,
+      "reference_time": 1758725700.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 269,
+      "start_time": 1758751800.0,
+      "end_time": 1758754800.0,
+      "reference_time": 1758753300.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 270,
+      "start_time": 1758776700.0,
+      "end_time": 1758779400.0,
+      "reference_time": 1758777900.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 271,
+      "start_time": 1758831600.0,
+      "end_time": 1758833700.0,
+      "reference_time": 1758832500.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 272,
+      "start_time": 1758837900.0,
+      "end_time": 1758839700.0,
+      "reference_time": 1758838800.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 273,
+      "start_time": 1758900900.0,
+      "end_time": 1758903600.0,
+      "reference_time": 1758902100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 274,
+      "start_time": 1758932700.0,
+      "end_time": 1758933900.0,
+      "reference_time": 1758933300.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 275,
+      "start_time": 1759263300.0,
+      "end_time": 1759265400.0,
+      "reference_time": 1759264200.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 276,
+      "start_time": 1759268400.0,
+      "end_time": 1759271400.0,
+      "reference_time": 1759269900.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 277,
+      "start_time": 1759530900.0,
+      "end_time": 1759532700.0,
+      "reference_time": 1759531800.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 278,
+      "start_time": 1759533300.0,
+      "end_time": 1759536600.0,
+      "reference_time": 1759534800.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 279,
+      "start_time": 1759537200.0,
+      "end_time": 1759541700.0,
+      "reference_time": 1759539300.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 280,
+      "start_time": 1759542300.0,
+      "end_time": 1759544100.0,
+      "reference_time": 1759543200.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 281,
+      "start_time": 1759545600.0,
+      "end_time": 1759547100.0,
+      "reference_time": 1759546200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 282,
+      "start_time": 1759548900.0,
+      "end_time": 1759551000.0,
+      "reference_time": 1759549800.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 283,
+      "start_time": 1759551900.0,
+      "end_time": 1759553700.0,
+      "reference_time": 1759552800.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 284,
+      "start_time": 1759554300.0,
+      "end_time": 1759557900.0,
+      "reference_time": 1759556100.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 285,
+      "start_time": 1759558500.0,
+      "end_time": 1759561800.0,
+      "reference_time": 1759560000.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 286,
+      "start_time": 1759562400.0,
+      "end_time": 1759565100.0,
+      "reference_time": 1759563600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 287,
+      "start_time": 1759566900.0,
+      "end_time": 1759571100.0,
+      "reference_time": 1759569000.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 288,
+      "start_time": 1759573200.0,
+      "end_time": 1759579500.0,
+      "reference_time": 1759576200.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 289,
+      "start_time": 1759582200.0,
+      "end_time": 1759586100.0,
+      "reference_time": 1759584000.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 290,
+      "start_time": 1759586700.0,
+      "end_time": 1759590900.0,
+      "reference_time": 1759588800.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 291,
+      "start_time": 1759591500.0,
+      "end_time": 1759593000.0,
+      "reference_time": 1759592100.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 292,
+      "start_time": 1759593600.0,
+      "end_time": 1759597200.0,
+      "reference_time": 1759595400.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 293,
+      "start_time": 1759700400.0,
+      "end_time": 1759713000.0,
+      "reference_time": 1759706700.0,
+      "duration_minutes": 210.0
+    },
+    {
+      "index": 294,
+      "start_time": 1759718400.0,
+      "end_time": 1759727100.0,
+      "reference_time": 1759722600.0,
+      "duration_minutes": 145.0
+    },
+    {
+      "index": 295,
+      "start_time": 1759727700.0,
+      "end_time": 1759729800.0,
+      "reference_time": 1759728600.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 296,
+      "start_time": 1759730400.0,
+      "end_time": 1759737000.0,
+      "reference_time": 1759733700.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 297,
+      "start_time": 1759738500.0,
+      "end_time": 1759742400.0,
+      "reference_time": 1759740300.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 298,
+      "start_time": 1759751700.0,
+      "end_time": 1759755900.0,
+      "reference_time": 1759753800.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 299,
+      "start_time": 1759775100.0,
+      "end_time": 1759776900.0,
+      "reference_time": 1759776000.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 300,
+      "start_time": 1759798800.0,
+      "end_time": 1759801800.0,
+      "reference_time": 1759800300.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 301,
+      "start_time": 1759824000.0,
+      "end_time": 1759827900.0,
+      "reference_time": 1759825800.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 302,
+      "start_time": 1759839900.0,
+      "end_time": 1759842900.0,
+      "reference_time": 1759841400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 303,
+      "start_time": 1759860000.0,
+      "end_time": 1759866000.0,
+      "reference_time": 1759863000.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 304,
+      "start_time": 1759867200.0,
+      "end_time": 1759869600.0,
+      "reference_time": 1759868400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 305,
+      "start_time": 1759870200.0,
+      "end_time": 1759871400.0,
+      "reference_time": 1759870800.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 306,
+      "start_time": 1759874100.0,
+      "end_time": 1759877100.0,
+      "reference_time": 1759875600.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 307,
+      "start_time": 1759878900.0,
+      "end_time": 1759890000.0,
+      "reference_time": 1759884300.0,
+      "duration_minutes": 185.0
+    },
+    {
+      "index": 308,
+      "start_time": 1759890900.0,
+      "end_time": 1759896000.0,
+      "reference_time": 1759893300.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 309,
+      "start_time": 1759917900.0,
+      "end_time": 1759920600.0,
+      "reference_time": 1759919100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 310,
+      "start_time": 1759942800.0,
+      "end_time": 1759945200.0,
+      "reference_time": 1759944000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 311,
+      "start_time": 1759950900.0,
+      "end_time": 1759953300.0,
+      "reference_time": 1759952100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 312,
+      "start_time": 1759953900.0,
+      "end_time": 1759957500.0,
+      "reference_time": 1759955700.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 313,
+      "start_time": 1759987500.0,
+      "end_time": 1759998000.0,
+      "reference_time": 1759992600.0,
+      "duration_minutes": 175.0
+    },
+    {
+      "index": 314,
+      "start_time": 1760001900.0,
+      "end_time": 1760003400.0,
+      "reference_time": 1760002500.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 315,
+      "start_time": 1760075700.0,
+      "end_time": 1760080200.0,
+      "reference_time": 1760077800.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 316,
+      "start_time": 1760086800.0,
+      "end_time": 1760091900.0,
+      "reference_time": 1760089200.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 317,
+      "start_time": 1760108700.0,
+      "end_time": 1760110200.0,
+      "reference_time": 1760109300.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 318,
+      "start_time": 1760111100.0,
+      "end_time": 1760112900.0,
+      "reference_time": 1760112000.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 319,
+      "start_time": 1760113800.0,
+      "end_time": 1760117400.0,
+      "reference_time": 1760115600.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 320,
+      "start_time": 1760169000.0,
+      "end_time": 1760170800.0,
+      "reference_time": 1760169900.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 321,
+      "start_time": 1760192700.0,
+      "end_time": 1760195100.0,
+      "reference_time": 1760193900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 322,
+      "start_time": 1760217000.0,
+      "end_time": 1760219100.0,
+      "reference_time": 1760217900.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 323,
+      "start_time": 1760219700.0,
+      "end_time": 1760223000.0,
+      "reference_time": 1760221200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 324,
+      "start_time": 1760231700.0,
+      "end_time": 1760232900.0,
+      "reference_time": 1760232300.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 325,
+      "start_time": 1760263500.0,
+      "end_time": 1760265300.0,
+      "reference_time": 1760264400.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 326,
+      "start_time": 1760287500.0,
+      "end_time": 1760290500.0,
+      "reference_time": 1760289000.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 327,
+      "start_time": 1760311800.0,
+      "end_time": 1760331300.0,
+      "reference_time": 1760321400.0,
+      "duration_minutes": 325.0
+    },
+    {
+      "index": 328,
+      "start_time": 1760336700.0,
+      "end_time": 1760337900.0,
+      "reference_time": 1760337300.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 329,
+      "start_time": 1760361300.0,
+      "end_time": 1760364900.0,
+      "reference_time": 1760363100.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 330,
+      "start_time": 1760388300.0,
+      "end_time": 1760390100.0,
+      "reference_time": 1760389200.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 331,
+      "start_time": 1760417400.0,
+      "end_time": 1760420400.0,
+      "reference_time": 1760418900.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 332,
+      "start_time": 1760442300.0,
+      "end_time": 1760443500.0,
+      "reference_time": 1760442900.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 333,
+      "start_time": 1760444100.0,
+      "end_time": 1760446200.0,
+      "reference_time": 1760445000.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 334,
+      "start_time": 1760488800.0,
+      "end_time": 1760490600.0,
+      "reference_time": 1760489700.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 335,
+      "start_time": 1760491200.0,
+      "end_time": 1760492700.0,
+      "reference_time": 1760491800.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 336,
+      "start_time": 1760512500.0,
+      "end_time": 1760514900.0,
+      "reference_time": 1760513700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 337,
+      "start_time": 1760530200.0,
+      "end_time": 1760535300.0,
+      "reference_time": 1760532600.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 338,
+      "start_time": 1760535900.0,
+      "end_time": 1760542500.0,
+      "reference_time": 1760539200.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 339,
+      "start_time": 1760543700.0,
+      "end_time": 1760554500.0,
+      "reference_time": 1760549100.0,
+      "duration_minutes": 180.0
+    },
+    {
+      "index": 340,
+      "start_time": 1760555700.0,
+      "end_time": 1760557200.0,
+      "reference_time": 1760556300.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 341,
+      "start_time": 1760557800.0,
+      "end_time": 1760559900.0,
+      "reference_time": 1760558700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 342,
+      "start_time": 1760560500.0,
+      "end_time": 1760562000.0,
+      "reference_time": 1760561100.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 343,
+      "start_time": 1760562600.0,
+      "end_time": 1760566200.0,
+      "reference_time": 1760564400.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 344,
+      "start_time": 1760566800.0,
+      "end_time": 1760569200.0,
+      "reference_time": 1760568000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 345,
+      "start_time": 1760569800.0,
+      "end_time": 1760571600.0,
+      "reference_time": 1760570700.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 346,
+      "start_time": 1760573100.0,
+      "end_time": 1760576100.0,
+      "reference_time": 1760574600.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 347,
+      "start_time": 1760576700.0,
+      "end_time": 1760578200.0,
+      "reference_time": 1760577300.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 348,
+      "start_time": 1760578800.0,
+      "end_time": 1760580900.0,
+      "reference_time": 1760579700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 349,
+      "start_time": 1760582700.0,
+      "end_time": 1760586300.0,
+      "reference_time": 1760584500.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 350,
+      "start_time": 1760605500.0,
+      "end_time": 1760608800.0,
+      "reference_time": 1760607000.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 351,
+      "start_time": 1760630400.0,
+      "end_time": 1760634300.0,
+      "reference_time": 1760632200.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 352,
+      "start_time": 1760655300.0,
+      "end_time": 1760660100.0,
+      "reference_time": 1760657700.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 353,
+      "start_time": 1760667300.0,
+      "end_time": 1760674800.0,
+      "reference_time": 1760670900.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 354,
+      "start_time": 1760676900.0,
+      "end_time": 1760680200.0,
+      "reference_time": 1760678400.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 355,
+      "start_time": 1760680800.0,
+      "end_time": 1760684100.0,
+      "reference_time": 1760682300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 356,
+      "start_time": 1760702700.0,
+      "end_time": 1760706000.0,
+      "reference_time": 1760704200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 357,
+      "start_time": 1760730900.0,
+      "end_time": 1760732100.0,
+      "reference_time": 1760731500.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 358,
+      "start_time": 1760754900.0,
+      "end_time": 1760757000.0,
+      "reference_time": 1760755800.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 359,
+      "start_time": 1760814900.0,
+      "end_time": 1760817900.0,
+      "reference_time": 1760816400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 360,
+      "start_time": 1760829000.0,
+      "end_time": 1760830800.0,
+      "reference_time": 1760829900.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 361,
+      "start_time": 1760853900.0,
+      "end_time": 1760856900.0,
+      "reference_time": 1760855400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 362,
+      "start_time": 1760902800.0,
+      "end_time": 1760907600.0,
+      "reference_time": 1760905200.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 363,
+      "start_time": 1760908200.0,
+      "end_time": 1760913900.0,
+      "reference_time": 1760910900.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 364,
+      "start_time": 1760914500.0,
+      "end_time": 1760915700.0,
+      "reference_time": 1760915100.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 365,
+      "start_time": 1760935500.0,
+      "end_time": 1760940600.0,
+      "reference_time": 1760937900.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 366,
+      "start_time": 1760944500.0,
+      "end_time": 1760946600.0,
+      "reference_time": 1760945400.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 367,
+      "start_time": 1760973900.0,
+      "end_time": 1760975400.0,
+      "reference_time": 1760974500.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 368,
+      "start_time": 1760991300.0,
+      "end_time": 1760992500.0,
+      "reference_time": 1760991900.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 369,
+      "start_time": 1760993100.0,
+      "end_time": 1760995200.0,
+      "reference_time": 1760994000.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 370,
+      "start_time": 1760999100.0,
+      "end_time": 1761003900.0,
+      "reference_time": 1761001500.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 371,
+      "start_time": 1761004500.0,
+      "end_time": 1761017100.0,
+      "reference_time": 1761010800.0,
+      "duration_minutes": 210.0
+    },
+    {
+      "index": 372,
+      "start_time": 1761017700.0,
+      "end_time": 1761019800.0,
+      "reference_time": 1761018600.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 373,
+      "start_time": 1761020400.0,
+      "end_time": 1761021900.0,
+      "reference_time": 1761021000.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 374,
+      "start_time": 1761022500.0,
+      "end_time": 1761025200.0,
+      "reference_time": 1761023700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 375,
+      "start_time": 1761025800.0,
+      "end_time": 1761027600.0,
+      "reference_time": 1761026700.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 376,
+      "start_time": 1761034800.0,
+      "end_time": 1761036600.0,
+      "reference_time": 1761035700.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 377,
+      "start_time": 1761037200.0,
+      "end_time": 1761041400.0,
+      "reference_time": 1761039300.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 378,
+      "start_time": 1761042000.0,
+      "end_time": 1761044100.0,
+      "reference_time": 1761042900.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 379,
+      "start_time": 1761044700.0,
+      "end_time": 1761050700.0,
+      "reference_time": 1761047700.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 380,
+      "start_time": 1761051300.0,
+      "end_time": 1761060000.0,
+      "reference_time": 1761055500.0,
+      "duration_minutes": 145.0
+    },
+    {
+      "index": 381,
+      "start_time": 1761060600.0,
+      "end_time": 1761064500.0,
+      "reference_time": 1761062400.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 382,
+      "start_time": 1761086400.0,
+      "end_time": 1761095400.0,
+      "reference_time": 1761090900.0,
+      "duration_minutes": 150.0
+    },
+    {
+      "index": 383,
+      "start_time": 1761097500.0,
+      "end_time": 1761102900.0,
+      "reference_time": 1761100200.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 384,
+      "start_time": 1761134100.0,
+      "end_time": 1761139500.0,
+      "reference_time": 1761136800.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 385,
+      "start_time": 1761140400.0,
+      "end_time": 1761146700.0,
+      "reference_time": 1761143400.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 386,
+      "start_time": 1761147300.0,
+      "end_time": 1761148500.0,
+      "reference_time": 1761147900.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 387,
+      "start_time": 1761149100.0,
+      "end_time": 1761155400.0,
+      "reference_time": 1761152100.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 388,
+      "start_time": 1761156000.0,
+      "end_time": 1761185100.0,
+      "reference_time": 1761170400.0,
+      "duration_minutes": 485.0
+    },
+    {
+      "index": 389,
+      "start_time": 1761207300.0,
+      "end_time": 1761213600.0,
+      "reference_time": 1761210300.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 390,
+      "start_time": 1761239700.0,
+      "end_time": 1761242700.0,
+      "reference_time": 1761241200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 391,
+      "start_time": 1761247800.0,
+      "end_time": 1761252600.0,
+      "reference_time": 1761250200.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 392,
+      "start_time": 1761281100.0,
+      "end_time": 1761284400.0,
+      "reference_time": 1761282600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 393,
+      "start_time": 1761306300.0,
+      "end_time": 1761310500.0,
+      "reference_time": 1761308400.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 394,
+      "start_time": 1761331800.0,
+      "end_time": 1761334500.0,
+      "reference_time": 1761333000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 395,
+      "start_time": 1761356100.0,
+      "end_time": 1761361800.0,
+      "reference_time": 1761358800.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 396,
+      "start_time": 1761383700.0,
+      "end_time": 1761386700.0,
+      "reference_time": 1761385200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 397,
+      "start_time": 1761408300.0,
+      "end_time": 1761411000.0,
+      "reference_time": 1761409500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 398,
+      "start_time": 1761432900.0,
+      "end_time": 1761435300.0,
+      "reference_time": 1761434100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 399,
+      "start_time": 1761449400.0,
+      "end_time": 1761452700.0,
+      "reference_time": 1761450900.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 400,
+      "start_time": 1761454500.0,
+      "end_time": 1761459600.0,
+      "reference_time": 1761456900.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 401,
+      "start_time": 1761489900.0,
+      "end_time": 1761493500.0,
+      "reference_time": 1761491700.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 402,
+      "start_time": 1761515700.0,
+      "end_time": 1761518100.0,
+      "reference_time": 1761516900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 403,
+      "start_time": 1761539700.0,
+      "end_time": 1761542100.0,
+      "reference_time": 1761540900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 404,
+      "start_time": 1761564000.0,
+      "end_time": 1761567000.0,
+      "reference_time": 1761565500.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 405,
+      "start_time": 1761570900.0,
+      "end_time": 1761574200.0,
+      "reference_time": 1761572400.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 406,
+      "start_time": 1761596100.0,
+      "end_time": 1761599700.0,
+      "reference_time": 1761597900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 407,
+      "start_time": 1761621300.0,
+      "end_time": 1761624300.0,
+      "reference_time": 1761622800.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 408,
+      "start_time": 1761645900.0,
+      "end_time": 1761648900.0,
+      "reference_time": 1761647400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 409,
+      "start_time": 1761670800.0,
+      "end_time": 1761673500.0,
+      "reference_time": 1761672000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 410,
+      "start_time": 1761695100.0,
+      "end_time": 1761697500.0,
+      "reference_time": 1761696300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 411,
+      "start_time": 1761721800.0,
+      "end_time": 1761726300.0,
+      "reference_time": 1761723900.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 412,
+      "start_time": 1761769200.0,
+      "end_time": 1761772500.0,
+      "reference_time": 1761770700.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 413,
+      "start_time": 1761785400.0,
+      "end_time": 1761786600.0,
+      "reference_time": 1761786000.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 414,
+      "start_time": 1761787200.0,
+      "end_time": 1761792000.0,
+      "reference_time": 1761789600.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 415,
+      "start_time": 1761806400.0,
+      "end_time": 1761808500.0,
+      "reference_time": 1761807300.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 416,
+      "start_time": 1761824400.0,
+      "end_time": 1761827100.0,
+      "reference_time": 1761825600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 417,
+      "start_time": 1761837300.0,
+      "end_time": 1761840000.0,
+      "reference_time": 1761838500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 418,
+      "start_time": 1761842400.0,
+      "end_time": 1761843600.0,
+      "reference_time": 1761843000.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 419,
+      "start_time": 1761865500.0,
+      "end_time": 1761868500.0,
+      "reference_time": 1761867000.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 420,
+      "start_time": 1761880500.0,
+      "end_time": 1761882300.0,
+      "reference_time": 1761881400.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 421,
+      "start_time": 1761883200.0,
+      "end_time": 1761885900.0,
+      "reference_time": 1761884400.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 422,
+      "start_time": 1761886500.0,
+      "end_time": 1761889200.0,
+      "reference_time": 1761887700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 423,
+      "start_time": 1761891300.0,
+      "end_time": 1761893100.0,
+      "reference_time": 1761892200.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 424,
+      "start_time": 1761922200.0,
+      "end_time": 1761923700.0,
+      "reference_time": 1761922800.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 425,
+      "start_time": 1761962100.0,
+      "end_time": 1761967500.0,
+      "reference_time": 1761964800.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 426,
+      "start_time": 1761989400.0,
+      "end_time": 1761993000.0,
+      "reference_time": 1761991200.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 427,
+      "start_time": 1762018800.0,
+      "end_time": 1762022700.0,
+      "reference_time": 1762020600.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 428,
+      "start_time": 1762044000.0,
+      "end_time": 1762046700.0,
+      "reference_time": 1762045200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 429,
+      "start_time": 1762068600.0,
+      "end_time": 1762071600.0,
+      "reference_time": 1762070100.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 430,
+      "start_time": 1762093200.0,
+      "end_time": 1762096200.0,
+      "reference_time": 1762094700.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 431,
+      "start_time": 1762117800.0,
+      "end_time": 1762120200.0,
+      "reference_time": 1762119000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 432,
+      "start_time": 1762142100.0,
+      "end_time": 1762144800.0,
+      "reference_time": 1762143300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 433,
+      "start_time": 1762146600.0,
+      "end_time": 1762148400.0,
+      "reference_time": 1762147500.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 434,
+      "start_time": 1762167600.0,
+      "end_time": 1762169700.0,
+      "reference_time": 1762168500.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 435,
+      "start_time": 1762179600.0,
+      "end_time": 1762183200.0,
+      "reference_time": 1762181400.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 436,
+      "start_time": 1762199700.0,
+      "end_time": 1762203300.0,
+      "reference_time": 1762201500.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 437,
+      "start_time": 1762224900.0,
+      "end_time": 1762227300.0,
+      "reference_time": 1762226100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 438,
+      "start_time": 1762249200.0,
+      "end_time": 1762252500.0,
+      "reference_time": 1762250700.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 439,
+      "start_time": 1762280100.0,
+      "end_time": 1762282500.0,
+      "reference_time": 1762281300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 440,
+      "start_time": 1762304100.0,
+      "end_time": 1762307700.0,
+      "reference_time": 1762305900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 441,
+      "start_time": 1762328100.0,
+      "end_time": 1762330500.0,
+      "reference_time": 1762329300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 442,
+      "start_time": 1762346400.0,
+      "end_time": 1762353900.0,
+      "reference_time": 1762350000.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 443,
+      "start_time": 1762355100.0,
+      "end_time": 1762366200.0,
+      "reference_time": 1762360500.0,
+      "duration_minutes": 185.0
+    },
+    {
+      "index": 444,
+      "start_time": 1762366800.0,
+      "end_time": 1762402200.0,
+      "reference_time": 1762384500.0,
+      "duration_minutes": 590.0
+    },
+    {
+      "index": 445,
+      "start_time": 1762402800.0,
+      "end_time": 1762409400.0,
+      "reference_time": 1762406100.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 446,
+      "start_time": 1762431000.0,
+      "end_time": 1762433700.0,
+      "reference_time": 1762432200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 447,
+      "start_time": 1762455600.0,
+      "end_time": 1762459800.0,
+      "reference_time": 1762457700.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 448,
+      "start_time": 1762468800.0,
+      "end_time": 1762470900.0,
+      "reference_time": 1762469700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 449,
+      "start_time": 1762492800.0,
+      "end_time": 1762495200.0,
+      "reference_time": 1762494000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 450,
+      "start_time": 1762517100.0,
+      "end_time": 1762520700.0,
+      "reference_time": 1762518900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 451,
+      "start_time": 1762542300.0,
+      "end_time": 1762545000.0,
+      "reference_time": 1762543500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 452,
+      "start_time": 1762546200.0,
+      "end_time": 1762548000.0,
+      "reference_time": 1762547100.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 453,
+      "start_time": 1762569900.0,
+      "end_time": 1762572300.0,
+      "reference_time": 1762571100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 454,
+      "start_time": 1762576800.0,
+      "end_time": 1762578000.0,
+      "reference_time": 1762577400.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 455,
+      "start_time": 1762593900.0,
+      "end_time": 1762597200.0,
+      "reference_time": 1762595400.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 456,
+      "start_time": 1762631100.0,
+      "end_time": 1762634100.0,
+      "reference_time": 1762632600.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 457,
+      "start_time": 1762656000.0,
+      "end_time": 1762658700.0,
+      "reference_time": 1762657200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 458,
+      "start_time": 1762680300.0,
+      "end_time": 1762683000.0,
+      "reference_time": 1762681500.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 459,
+      "start_time": 1762704600.0,
+      "end_time": 1762711200.0,
+      "reference_time": 1762707900.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 460,
+      "start_time": 1762733100.0,
+      "end_time": 1762736400.0,
+      "reference_time": 1762734600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 461,
+      "start_time": 1762750200.0,
+      "end_time": 1762752300.0,
+      "reference_time": 1762751100.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 462,
+      "start_time": 1762793400.0,
+      "end_time": 1762798800.0,
+      "reference_time": 1762796100.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 463,
+      "start_time": 1762813500.0,
+      "end_time": 1762815600.0,
+      "reference_time": 1762814400.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 464,
+      "start_time": 1762838100.0,
+      "end_time": 1762840500.0,
+      "reference_time": 1762839300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 465,
+      "start_time": 1762861800.0,
+      "end_time": 1762864500.0,
+      "reference_time": 1762863000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 466,
+      "start_time": 1762886100.0,
+      "end_time": 1762889400.0,
+      "reference_time": 1762887600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 467,
+      "start_time": 1762910700.0,
+      "end_time": 1762913100.0,
+      "reference_time": 1762911900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 468,
+      "start_time": 1762935000.0,
+      "end_time": 1762937400.0,
+      "reference_time": 1762936200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 469,
+      "start_time": 1762939200.0,
+      "end_time": 1762941300.0,
+      "reference_time": 1762940100.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 470,
+      "start_time": 1762971600.0,
+      "end_time": 1762979400.0,
+      "reference_time": 1762975500.0,
+      "duration_minutes": 130.0
+    },
+    {
+      "index": 471,
+      "start_time": 1762981800.0,
+      "end_time": 1762986600.0,
+      "reference_time": 1762984200.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 472,
+      "start_time": 1762993200.0,
+      "end_time": 1762994400.0,
+      "reference_time": 1762993800.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 473,
+      "start_time": 1763007000.0,
+      "end_time": 1763012100.0,
+      "reference_time": 1763009400.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 474,
+      "start_time": 1763027400.0,
+      "end_time": 1763030100.0,
+      "reference_time": 1763028600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 475,
+      "start_time": 1763051100.0,
+      "end_time": 1763054100.0,
+      "reference_time": 1763052600.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 476,
+      "start_time": 1763071500.0,
+      "end_time": 1763073300.0,
+      "reference_time": 1763072400.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 477,
+      "start_time": 1763075700.0,
+      "end_time": 1763077800.0,
+      "reference_time": 1763076600.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 478,
+      "start_time": 1763099400.0,
+      "end_time": 1763103300.0,
+      "reference_time": 1763101200.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 479,
+      "start_time": 1763126400.0,
+      "end_time": 1763130000.0,
+      "reference_time": 1763128200.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 480,
+      "start_time": 1763132100.0,
+      "end_time": 1763135400.0,
+      "reference_time": 1763133600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 481,
+      "start_time": 1763157300.0,
+      "end_time": 1763160900.0,
+      "reference_time": 1763159100.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 482,
+      "start_time": 1763182200.0,
+      "end_time": 1763184600.0,
+      "reference_time": 1763183400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 483,
+      "start_time": 1763206200.0,
+      "end_time": 1763208900.0,
+      "reference_time": 1763207400.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 484,
+      "start_time": 1763230200.0,
+      "end_time": 1763232900.0,
+      "reference_time": 1763231400.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 485,
+      "start_time": 1763255100.0,
+      "end_time": 1763258700.0,
+      "reference_time": 1763256900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 486,
+      "start_time": 1763280600.0,
+      "end_time": 1763283000.0,
+      "reference_time": 1763281800.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 487,
+      "start_time": 1763305500.0,
+      "end_time": 1763311200.0,
+      "reference_time": 1763308200.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 488,
+      "start_time": 1763321100.0,
+      "end_time": 1763332200.0,
+      "reference_time": 1763326500.0,
+      "duration_minutes": 185.0
+    },
+    {
+      "index": 489,
+      "start_time": 1763332800.0,
+      "end_time": 1763335200.0,
+      "reference_time": 1763334000.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 490,
+      "start_time": 1763410800.0,
+      "end_time": 1763426700.0,
+      "reference_time": 1763418600.0,
+      "duration_minutes": 265.0
+    },
+    {
+      "index": 491,
+      "start_time": 1763430000.0,
+      "end_time": 1763432400.0,
+      "reference_time": 1763431200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 492,
+      "start_time": 1763454300.0,
+      "end_time": 1763461500.0,
+      "reference_time": 1763457900.0,
+      "duration_minutes": 120.0
+    },
+    {
+      "index": 493,
+      "start_time": 1763483700.0,
+      "end_time": 1763485200.0,
+      "reference_time": 1763484300.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 494,
+      "start_time": 1763488800.0,
+      "end_time": 1763492100.0,
+      "reference_time": 1763490300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 495,
+      "start_time": 1763514300.0,
+      "end_time": 1763520300.0,
+      "reference_time": 1763517300.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 496,
+      "start_time": 1763538900.0,
+      "end_time": 1763541600.0,
+      "reference_time": 1763540100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 497,
+      "start_time": 1763556600.0,
+      "end_time": 1763558100.0,
+      "reference_time": 1763557200.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 498,
+      "start_time": 1763583000.0,
+      "end_time": 1763619000.0,
+      "reference_time": 1763601000.0,
+      "duration_minutes": 600.0
+    },
+    {
+      "index": 499,
+      "start_time": 1763630100.0,
+      "end_time": 1763634900.0,
+      "reference_time": 1763632500.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 500,
+      "start_time": 1763684100.0,
+      "end_time": 1763687700.0,
+      "reference_time": 1763685900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 501,
+      "start_time": 1763709600.0,
+      "end_time": 1763712300.0,
+      "reference_time": 1763710800.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 502,
+      "start_time": 1763733900.0,
+      "end_time": 1763736600.0,
+      "reference_time": 1763735100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 503,
+      "start_time": 1763757900.0,
+      "end_time": 1763760900.0,
+      "reference_time": 1763759400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 504,
+      "start_time": 1763784000.0,
+      "end_time": 1763787600.0,
+      "reference_time": 1763785800.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 505,
+      "start_time": 1763808900.0,
+      "end_time": 1763811900.0,
+      "reference_time": 1763810400.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 506,
+      "start_time": 1763833800.0,
+      "end_time": 1763838600.0,
+      "reference_time": 1763836200.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 507,
+      "start_time": 1763860200.0,
+      "end_time": 1763863200.0,
+      "reference_time": 1763861700.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 508,
+      "start_time": 1763884500.0,
+      "end_time": 1763886900.0,
+      "reference_time": 1763885700.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 509,
+      "start_time": 1763908800.0,
+      "end_time": 1763918400.0,
+      "reference_time": 1763913600.0,
+      "duration_minutes": 160.0
+    },
+    {
+      "index": 510,
+      "start_time": 1763940300.0,
+      "end_time": 1763946000.0,
+      "reference_time": 1763943000.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 511,
+      "start_time": 1763950800.0,
+      "end_time": 1763962200.0,
+      "reference_time": 1763956500.0,
+      "duration_minutes": 190.0
+    },
+    {
+      "index": 512,
+      "start_time": 1763982600.0,
+      "end_time": 1763985900.0,
+      "reference_time": 1763984100.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 513,
+      "start_time": 1764007800.0,
+      "end_time": 1764010800.0,
+      "reference_time": 1764009300.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 514,
+      "start_time": 1764032400.0,
+      "end_time": 1764035100.0,
+      "reference_time": 1764033600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 515,
+      "start_time": 1764056700.0,
+      "end_time": 1764059700.0,
+      "reference_time": 1764058200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 516,
+      "start_time": 1764114300.0,
+      "end_time": 1764121800.0,
+      "reference_time": 1764117900.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 517,
+      "start_time": 1764144600.0,
+      "end_time": 1764147300.0,
+      "reference_time": 1764145800.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 518,
+      "start_time": 1764189600.0,
+      "end_time": 1764192900.0,
+      "reference_time": 1764191100.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 519,
+      "start_time": 1764203700.0,
+      "end_time": 1764206100.0,
+      "reference_time": 1764204900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 520,
+      "start_time": 1764219000.0,
+      "end_time": 1764220200.0,
+      "reference_time": 1764219600.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 521,
+      "start_time": 1764237300.0,
+      "end_time": 1764240300.0,
+      "reference_time": 1764238800.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 522,
+      "start_time": 1764261900.0,
+      "end_time": 1764264300.0,
+      "reference_time": 1764263100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 523,
+      "start_time": 1764272700.0,
+      "end_time": 1764275700.0,
+      "reference_time": 1764274200.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 524,
+      "start_time": 1764277500.0,
+      "end_time": 1764280800.0,
+      "reference_time": 1764279000.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 525,
+      "start_time": 1764302400.0,
+      "end_time": 1764306000.0,
+      "reference_time": 1764304200.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 526,
+      "start_time": 1764327600.0,
+      "end_time": 1764332100.0,
+      "reference_time": 1764329700.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 527,
+      "start_time": 1764354000.0,
+      "end_time": 1764356700.0,
+      "reference_time": 1764355200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 528,
+      "start_time": 1764378600.0,
+      "end_time": 1764381600.0,
+      "reference_time": 1764380100.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 529,
+      "start_time": 1764403500.0,
+      "end_time": 1764406200.0,
+      "reference_time": 1764404700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 530,
+      "start_time": 1764428100.0,
+      "end_time": 1764430500.0,
+      "reference_time": 1764429300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 531,
+      "start_time": 1764444900.0,
+      "end_time": 1764450600.0,
+      "reference_time": 1764447600.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 532,
+      "start_time": 1764475500.0,
+      "end_time": 1764478500.0,
+      "reference_time": 1764477000.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 533,
+      "start_time": 1764500100.0,
+      "end_time": 1764502800.0,
+      "reference_time": 1764501300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 534,
+      "start_time": 1764524400.0,
+      "end_time": 1764528300.0,
+      "reference_time": 1764526200.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 535,
+      "start_time": 1764550200.0,
+      "end_time": 1764552600.0,
+      "reference_time": 1764551400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 536,
+      "start_time": 1764583800.0,
+      "end_time": 1764586800.0,
+      "reference_time": 1764585300.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 537,
+      "start_time": 1764609600.0,
+      "end_time": 1764612000.0,
+      "reference_time": 1764610800.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 538,
+      "start_time": 1764633900.0,
+      "end_time": 1764636300.0,
+      "reference_time": 1764635100.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 539,
+      "start_time": 1764659700.0,
+      "end_time": 1764667200.0,
+      "reference_time": 1764663300.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 540,
+      "start_time": 1764682200.0,
+      "end_time": 1764684900.0,
+      "reference_time": 1764683400.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 541,
+      "start_time": 1764706500.0,
+      "end_time": 1764710400.0,
+      "reference_time": 1764708300.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 542,
+      "start_time": 1764732000.0,
+      "end_time": 1764734700.0,
+      "reference_time": 1764733200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 543,
+      "start_time": 1764750600.0,
+      "end_time": 1764759300.0,
+      "reference_time": 1764754800.0,
+      "duration_minutes": 145.0
+    },
+    {
+      "index": 544,
+      "start_time": 1764812400.0,
+      "end_time": 1764825000.0,
+      "reference_time": 1764818700.0,
+      "duration_minutes": 210.0
+    },
+    {
+      "index": 545,
+      "start_time": 1764846600.0,
+      "end_time": 1764852300.0,
+      "reference_time": 1764849300.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 546,
+      "start_time": 1764862800.0,
+      "end_time": 1764867000.0,
+      "reference_time": 1764864900.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 547,
+      "start_time": 1764881100.0,
+      "end_time": 1764883800.0,
+      "reference_time": 1764882300.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 548,
+      "start_time": 1764897600.0,
+      "end_time": 1764903300.0,
+      "reference_time": 1764900300.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 549,
+      "start_time": 1764927600.0,
+      "end_time": 1764929700.0,
+      "reference_time": 1764928500.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 550,
+      "start_time": 1764965400.0,
+      "end_time": 1764968100.0,
+      "reference_time": 1764966600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 551,
+      "start_time": 1765017300.0,
+      "end_time": 1765022400.0,
+      "reference_time": 1765019700.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 552,
+      "start_time": 1765044000.0,
+      "end_time": 1765046700.0,
+      "reference_time": 1765045200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 553,
+      "start_time": 1765073400.0,
+      "end_time": 1765081800.0,
+      "reference_time": 1765077600.0,
+      "duration_minutes": 140.0
+    },
+    {
+      "index": 554,
+      "start_time": 1765103400.0,
+      "end_time": 1765106100.0,
+      "reference_time": 1765104600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 555,
+      "start_time": 1765127700.0,
+      "end_time": 1765130100.0,
+      "reference_time": 1765128900.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 556,
+      "start_time": 1765151700.0,
+      "end_time": 1765155000.0,
+      "reference_time": 1765153200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 557,
+      "start_time": 1765176600.0,
+      "end_time": 1765179300.0,
+      "reference_time": 1765177800.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 558,
+      "start_time": 1765316100.0,
+      "end_time": 1765374900.0,
+      "reference_time": 1765345500.0,
+      "duration_minutes": 980.0
+    },
+    {
+      "index": 559,
+      "start_time": 1765375500.0,
+      "end_time": 1765398600.0,
+      "reference_time": 1765386900.0,
+      "duration_minutes": 385.0
+    },
+    {
+      "index": 560,
+      "start_time": 1765471500.0,
+      "end_time": 1765474200.0,
+      "reference_time": 1765472700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 561,
+      "start_time": 1765502700.0,
+      "end_time": 1765510500.0,
+      "reference_time": 1765506600.0,
+      "duration_minutes": 130.0
+    },
+    {
+      "index": 562,
+      "start_time": 1765511400.0,
+      "end_time": 1765514700.0,
+      "reference_time": 1765512900.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 563,
+      "start_time": 1765535700.0,
+      "end_time": 1765545300.0,
+      "reference_time": 1765540500.0,
+      "duration_minutes": 160.0
+    },
+    {
+      "index": 564,
+      "start_time": 1765601100.0,
+      "end_time": 1765603200.0,
+      "reference_time": 1765602000.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 565,
+      "start_time": 1765633500.0,
+      "end_time": 1765639200.0,
+      "reference_time": 1765636200.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 566,
+      "start_time": 1765667700.0,
+      "end_time": 1765671000.0,
+      "reference_time": 1765669200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 567,
+      "start_time": 1765679400.0,
+      "end_time": 1765681500.0,
+      "reference_time": 1765680300.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 568,
+      "start_time": 1765719600.0,
+      "end_time": 1765723200.0,
+      "reference_time": 1765721400.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 569,
+      "start_time": 1765752000.0,
+      "end_time": 1765756200.0,
+      "reference_time": 1765754100.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 570,
+      "start_time": 1765785000.0,
+      "end_time": 1765790100.0,
+      "reference_time": 1765787400.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 571,
+      "start_time": 1765819200.0,
+      "end_time": 1765822500.0,
+      "reference_time": 1765820700.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 572,
+      "start_time": 1765823700.0,
+      "end_time": 1765833000.0,
+      "reference_time": 1765828200.0,
+      "duration_minutes": 155.0
+    },
+    {
+      "index": 573,
+      "start_time": 1765860900.0,
+      "end_time": 1765865700.0,
+      "reference_time": 1765863300.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 574,
+      "start_time": 1765895700.0,
+      "end_time": 1765908600.0,
+      "reference_time": 1765902000.0,
+      "duration_minutes": 215.0
+    },
+    {
+      "index": 575,
+      "start_time": 1765927800.0,
+      "end_time": 1765937400.0,
+      "reference_time": 1765932600.0,
+      "duration_minutes": 160.0
+    },
+    {
+      "index": 576,
+      "start_time": 1765943100.0,
+      "end_time": 1765947000.0,
+      "reference_time": 1765944900.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 577,
+      "start_time": 1765976700.0,
+      "end_time": 1765983900.0,
+      "reference_time": 1765980300.0,
+      "duration_minutes": 120.0
+    },
+    {
+      "index": 578,
+      "start_time": 1765987800.0,
+      "end_time": 1765989300.0,
+      "reference_time": 1765988400.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 579,
+      "start_time": 1765989900.0,
+      "end_time": 1765992600.0,
+      "reference_time": 1765991100.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 580,
+      "start_time": 1765995300.0,
+      "end_time": 1765996800.0,
+      "reference_time": 1765995900.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 581,
+      "start_time": 1765997400.0,
+      "end_time": 1765998600.0,
+      "reference_time": 1765998000.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 582,
+      "start_time": 1765999200.0,
+      "end_time": 1766046900.0,
+      "reference_time": 1766022900.0,
+      "duration_minutes": 795.0
+    },
+    {
+      "index": 583,
+      "start_time": 1766060100.0,
+      "end_time": 1766063700.0,
+      "reference_time": 1766061900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 584,
+      "start_time": 1766099100.0,
+      "end_time": 1766102400.0,
+      "reference_time": 1766100600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 585,
+      "start_time": 1766131200.0,
+      "end_time": 1766139900.0,
+      "reference_time": 1766135400.0,
+      "duration_minutes": 145.0
+    },
+    {
+      "index": 586,
+      "start_time": 1766142300.0,
+      "end_time": 1766146800.0,
+      "reference_time": 1766144400.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 587,
+      "start_time": 1766148300.0,
+      "end_time": 1766155200.0,
+      "reference_time": 1766151600.0,
+      "duration_minutes": 115.0
+    },
+    {
+      "index": 588,
+      "start_time": 1766163900.0,
+      "end_time": 1766171400.0,
+      "reference_time": 1766167500.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 589,
+      "start_time": 1766181300.0,
+      "end_time": 1766187000.0,
+      "reference_time": 1766184000.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 590,
+      "start_time": 1766193600.0,
+      "end_time": 1766201400.0,
+      "reference_time": 1766197500.0,
+      "duration_minutes": 130.0
+    },
+    {
+      "index": 591,
+      "start_time": 1766203800.0,
+      "end_time": 1766207700.0,
+      "reference_time": 1766205600.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 592,
+      "start_time": 1766236500.0,
+      "end_time": 1766247000.0,
+      "reference_time": 1766241600.0,
+      "duration_minutes": 175.0
+    },
+    {
+      "index": 593,
+      "start_time": 1766277300.0,
+      "end_time": 1766282100.0,
+      "reference_time": 1766279700.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 594,
+      "start_time": 1766311500.0,
+      "end_time": 1766316000.0,
+      "reference_time": 1766313600.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 595,
+      "start_time": 1766360100.0,
+      "end_time": 1766364000.0,
+      "reference_time": 1766361900.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 596,
+      "start_time": 1766370600.0,
+      "end_time": 1766376600.0,
+      "reference_time": 1766373600.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 597,
+      "start_time": 1766405400.0,
+      "end_time": 1766416200.0,
+      "reference_time": 1766410800.0,
+      "duration_minutes": 180.0
+    },
+    {
+      "index": 598,
+      "start_time": 1766429700.0,
+      "end_time": 1766435100.0,
+      "reference_time": 1766432400.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 599,
+      "start_time": 1766463600.0,
+      "end_time": 1766468700.0,
+      "reference_time": 1766466000.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 600,
+      "start_time": 1766498700.0,
+      "end_time": 1766502000.0,
+      "reference_time": 1766500200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 601,
+      "start_time": 1766524200.0,
+      "end_time": 1766527200.0,
+      "reference_time": 1766525700.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 602,
+      "start_time": 1766539800.0,
+      "end_time": 1766543400.0,
+      "reference_time": 1766541600.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 603,
+      "start_time": 1766571900.0,
+      "end_time": 1766576400.0,
+      "reference_time": 1766574000.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 604,
+      "start_time": 1766604000.0,
+      "end_time": 1766608200.0,
+      "reference_time": 1766606100.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 605,
+      "start_time": 1766637000.0,
+      "end_time": 1766640600.0,
+      "reference_time": 1766638800.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 606,
+      "start_time": 1766669400.0,
+      "end_time": 1766673900.0,
+      "reference_time": 1766671500.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 607,
+      "start_time": 1766702100.0,
+      "end_time": 1766707200.0,
+      "reference_time": 1766704500.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 608,
+      "start_time": 1766735100.0,
+      "end_time": 1766739000.0,
+      "reference_time": 1766736900.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 609,
+      "start_time": 1766783400.0,
+      "end_time": 1766788500.0,
+      "reference_time": 1766785800.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 610,
+      "start_time": 1766816700.0,
+      "end_time": 1766820300.0,
+      "reference_time": 1766818500.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 611,
+      "start_time": 1766849100.0,
+      "end_time": 1766857500.0,
+      "reference_time": 1766853300.0,
+      "duration_minutes": 140.0
+    },
+    {
+      "index": 612,
+      "start_time": 1766883000.0,
+      "end_time": 1766888100.0,
+      "reference_time": 1766885400.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 613,
+      "start_time": 1766915400.0,
+      "end_time": 1766919900.0,
+      "reference_time": 1766917500.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 614,
+      "start_time": 1766952300.0,
+      "end_time": 1766957400.0,
+      "reference_time": 1766954700.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 615,
+      "start_time": 1766985600.0,
+      "end_time": 1766989800.0,
+      "reference_time": 1766987700.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 616,
+      "start_time": 1767017700.0,
+      "end_time": 1767022800.0,
+      "reference_time": 1767020100.0,
+      "duration_minutes": 85.0
+    },
+    {
+      "index": 617,
+      "start_time": 1767051300.0,
+      "end_time": 1767056100.0,
+      "reference_time": 1767053700.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 618,
+      "start_time": 1767060300.0,
+      "end_time": 1767070200.0,
+      "reference_time": 1767065100.0,
+      "duration_minutes": 165.0
+    },
+    {
+      "index": 619,
+      "start_time": 1767104400.0,
+      "end_time": 1767118500.0,
+      "reference_time": 1767111300.0,
+      "duration_minutes": 235.0
+    },
+    {
+      "index": 620,
+      "start_time": 1767123900.0,
+      "end_time": 1767135300.0,
+      "reference_time": 1767129600.0,
+      "duration_minutes": 190.0
+    },
+    {
+      "index": 621,
+      "start_time": 1767162900.0,
+      "end_time": 1767166800.0,
+      "reference_time": 1767164700.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 622,
+      "start_time": 1767195300.0,
+      "end_time": 1767206400.0,
+      "reference_time": 1767200700.0,
+      "duration_minutes": 185.0
+    },
+    {
+      "index": 623,
+      "start_time": 1767234600.0,
+      "end_time": 1767239100.0,
+      "reference_time": 1767236700.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 624,
+      "start_time": 1767267300.0,
+      "end_time": 1767272100.0,
+      "reference_time": 1767269700.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 625,
+      "start_time": 1767300000.0,
+      "end_time": 1767303900.0,
+      "reference_time": 1767301800.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 626,
+      "start_time": 1767332100.0,
+      "end_time": 1767336900.0,
+      "reference_time": 1767334500.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 627,
+      "start_time": 1767372000.0,
+      "end_time": 1767388800.0,
+      "reference_time": 1767380400.0,
+      "duration_minutes": 280.0
+    },
+    {
+      "index": 628,
+      "start_time": 1767417300.0,
+      "end_time": 1767423300.0,
+      "reference_time": 1767420300.0,
+      "duration_minutes": 100.0
+    },
+    {
+      "index": 629,
+      "start_time": 1767451800.0,
+      "end_time": 1767455400.0,
+      "reference_time": 1767453600.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 630,
+      "start_time": 1767466200.0,
+      "end_time": 1767476100.0,
+      "reference_time": 1767471000.0,
+      "duration_minutes": 165.0
+    },
+    {
+      "index": 631,
+      "start_time": 1767482700.0,
+      "end_time": 1767488400.0,
+      "reference_time": 1767485400.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 632,
+      "start_time": 1767515400.0,
+      "end_time": 1767519300.0,
+      "reference_time": 1767517200.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 633,
+      "start_time": 1767547800.0,
+      "end_time": 1767553500.0,
+      "reference_time": 1767550500.0,
+      "duration_minutes": 95.0
+    },
+    {
+      "index": 634,
+      "start_time": 1767579900.0,
+      "end_time": 1767584100.0,
+      "reference_time": 1767582000.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 635,
+      "start_time": 1767603900.0,
+      "end_time": 1767610800.0,
+      "reference_time": 1767607200.0,
+      "duration_minutes": 115.0
+    },
+    {
+      "index": 636,
+      "start_time": 1767634200.0,
+      "end_time": 1767649200.0,
+      "reference_time": 1767641700.0,
+      "duration_minutes": 250.0
+    },
+    {
+      "index": 637,
+      "start_time": 1767675000.0,
+      "end_time": 1767678300.0,
+      "reference_time": 1767676500.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 638,
+      "start_time": 1767692100.0,
+      "end_time": 1767701700.0,
+      "reference_time": 1767696900.0,
+      "duration_minutes": 160.0
+    },
+    {
+      "index": 639,
+      "start_time": 1767751200.0,
+      "end_time": 1767756600.0,
+      "reference_time": 1767753900.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 640,
+      "start_time": 1767783900.0,
+      "end_time": 1767787200.0,
+      "reference_time": 1767785400.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 641,
+      "start_time": 1767813600.0,
+      "end_time": 1767826200.0,
+      "reference_time": 1767819900.0,
+      "duration_minutes": 210.0
+    },
+    {
+      "index": 642,
+      "start_time": 1767855000.0,
+      "end_time": 1767858600.0,
+      "reference_time": 1767856800.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 643,
+      "start_time": 1767896100.0,
+      "end_time": 1767899700.0,
+      "reference_time": 1767897900.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 644,
+      "start_time": 1767917700.0,
+      "end_time": 1767928200.0,
+      "reference_time": 1767922800.0,
+      "duration_minutes": 175.0
+    },
+    {
+      "index": 645,
+      "start_time": 1767956700.0,
+      "end_time": 1767960900.0,
+      "reference_time": 1767958800.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 646,
+      "start_time": 1767997500.0,
+      "end_time": 1768004700.0,
+      "reference_time": 1768001100.0,
+      "duration_minutes": 120.0
+    },
+    {
+      "index": 647,
+      "start_time": 1768031700.0,
+      "end_time": 1768035000.0,
+      "reference_time": 1768033200.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 648,
+      "start_time": 1768065600.0,
+      "end_time": 1768077600.0,
+      "reference_time": 1768071600.0,
+      "duration_minutes": 200.0
+    },
+    {
+      "index": 649,
+      "start_time": 1768113300.0,
+      "end_time": 1768117200.0,
+      "reference_time": 1768115100.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 650,
+      "start_time": 1768132500.0,
+      "end_time": 1768137000.0,
+      "reference_time": 1768134600.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 651,
+      "start_time": 1768165800.0,
+      "end_time": 1768170000.0,
+      "reference_time": 1768167900.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 652,
+      "start_time": 1768180200.0,
+      "end_time": 1768184700.0,
+      "reference_time": 1768182300.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 653,
+      "start_time": 1768189800.0,
+      "end_time": 1768193700.0,
+      "reference_time": 1768191600.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 654,
+      "start_time": 1768207200.0,
+      "end_time": 1768211100.0,
+      "reference_time": 1768209000.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 655,
+      "start_time": 1768246200.0,
+      "end_time": 1768252800.0,
+      "reference_time": 1768249500.0,
+      "duration_minutes": 110.0
+    },
+    {
+      "index": 656,
+      "start_time": 1768283100.0,
+      "end_time": 1768287600.0,
+      "reference_time": 1768285200.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 657,
+      "start_time": 1768316100.0,
+      "end_time": 1768319400.0,
+      "reference_time": 1768317600.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 658,
+      "start_time": 1768348200.0,
+      "end_time": 1768354500.0,
+      "reference_time": 1768351200.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 659,
+      "start_time": 1768379700.0,
+      "end_time": 1768384500.0,
+      "reference_time": 1768382100.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 660,
+      "start_time": 1768413900.0,
+      "end_time": 1768417500.0,
+      "reference_time": 1768415700.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 661,
+      "start_time": 1768436400.0,
+      "end_time": 1768440300.0,
+      "reference_time": 1768438200.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 662,
+      "start_time": 1768458900.0,
+      "end_time": 1768464300.0,
+      "reference_time": 1768461600.0,
+      "duration_minutes": 90.0
+    },
+    {
+      "index": 663,
+      "start_time": 1768475400.0,
+      "end_time": 1768478100.0,
+      "reference_time": 1768476600.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 664,
+      "start_time": 1768506900.0,
+      "end_time": 1768511400.0,
+      "reference_time": 1768509000.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 665,
+      "start_time": 1768540200.0,
+      "end_time": 1768545000.0,
+      "reference_time": 1768542600.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 666,
+      "start_time": 1768573800.0,
+      "end_time": 1768577700.0,
+      "reference_time": 1768575600.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 667,
+      "start_time": 1768600500.0,
+      "end_time": 1768603800.0,
+      "reference_time": 1768602000.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 668,
+      "start_time": 1768633800.0,
+      "end_time": 1768637100.0,
+      "reference_time": 1768635300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 669,
+      "start_time": 1768666200.0,
+      "end_time": 1768669500.0,
+      "reference_time": 1768667700.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 670,
+      "start_time": 1768698300.0,
+      "end_time": 1768702500.0,
+      "reference_time": 1768700400.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 671,
+      "start_time": 1768731000.0,
+      "end_time": 1768734900.0,
+      "reference_time": 1768732800.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 672,
+      "start_time": 1768763700.0,
+      "end_time": 1768770000.0,
+      "reference_time": 1768766700.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 673,
+      "start_time": 1768798800.0,
+      "end_time": 1768802100.0,
+      "reference_time": 1768800300.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 674,
+      "start_time": 1768831200.0,
+      "end_time": 1768839300.0,
+      "reference_time": 1768835100.0,
+      "duration_minutes": 135.0
+    },
+    {
+      "index": 675,
+      "start_time": 1768870200.0,
+      "end_time": 1768880700.0,
+      "reference_time": 1768875300.0,
+      "duration_minutes": 175.0
+    },
+    {
+      "index": 676,
+      "start_time": 1768922400.0,
+      "end_time": 1768923900.0,
+      "reference_time": 1768923000.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 677,
+      "start_time": 1769012100.0,
+      "end_time": 1769014200.0,
+      "reference_time": 1769013000.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 678,
+      "start_time": 1769034000.0,
+      "end_time": 1769036100.0,
+      "reference_time": 1769034900.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 679,
+      "start_time": 1769079000.0,
+      "end_time": 1769081400.0,
+      "reference_time": 1769080200.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 680,
+      "start_time": 1769096100.0,
+      "end_time": 1769097300.0,
+      "reference_time": 1769096700.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 681,
+      "start_time": 1769109300.0,
+      "end_time": 1769112600.0,
+      "reference_time": 1769110800.0,
+      "duration_minutes": 55.0
+    },
+    {
+      "index": 682,
+      "start_time": 1769179500.0,
+      "end_time": 1769183100.0,
+      "reference_time": 1769181300.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 683,
+      "start_time": 1769209200.0,
+      "end_time": 1769216700.0,
+      "reference_time": 1769212800.0,
+      "duration_minutes": 125.0
+    },
+    {
+      "index": 684,
+      "start_time": 1769275200.0,
+      "end_time": 1769277600.0,
+      "reference_time": 1769276400.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 685,
+      "start_time": 1769306700.0,
+      "end_time": 1769308500.0,
+      "reference_time": 1769307600.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 686,
+      "start_time": 1769347200.0,
+      "end_time": 1769372400.0,
+      "reference_time": 1769359800.0,
+      "duration_minutes": 420.0
+    },
+    {
+      "index": 687,
+      "start_time": 1769383500.0,
+      "end_time": 1769385000.0,
+      "reference_time": 1769384100.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 688,
+      "start_time": 1769497800.0,
+      "end_time": 1769500500.0,
+      "reference_time": 1769499000.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 689,
+      "start_time": 1769525700.0,
+      "end_time": 1769526900.0,
+      "reference_time": 1769526300.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 690,
+      "start_time": 1769529900.0,
+      "end_time": 1769534100.0,
+      "reference_time": 1769532000.0,
+      "duration_minutes": 70.0
+    },
+    {
+      "index": 691,
+      "start_time": 1769548200.0,
+      "end_time": 1769549400.0,
+      "reference_time": 1769548800.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 692,
+      "start_time": 1769934300.0,
+      "end_time": 1769965200.0,
+      "reference_time": 1769949600.0,
+      "duration_minutes": 515.0
+    },
+    {
+      "index": 693,
+      "start_time": 1769986500.0,
+      "end_time": 1769989200.0,
+      "reference_time": 1769987700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 694,
+      "start_time": 1770011100.0,
+      "end_time": 1770017400.0,
+      "reference_time": 1770014100.0,
+      "duration_minutes": 105.0
+    },
+    {
+      "index": 695,
+      "start_time": 1770039300.0,
+      "end_time": 1770043200.0,
+      "reference_time": 1770041100.0,
+      "duration_minutes": 65.0
+    },
+    {
+      "index": 696,
+      "start_time": 1770069000.0,
+      "end_time": 1770079800.0,
+      "reference_time": 1770074400.0,
+      "duration_minutes": 180.0
+    },
+    {
+      "index": 697,
+      "start_time": 1770102600.0,
+      "end_time": 1770111900.0,
+      "reference_time": 1770107100.0,
+      "duration_minutes": 155.0
+    },
+    {
+      "index": 698,
+      "start_time": 1770138000.0,
+      "end_time": 1770147900.0,
+      "reference_time": 1770142800.0,
+      "duration_minutes": 165.0
+    },
+    {
+      "index": 699,
+      "start_time": 1770172500.0,
+      "end_time": 1770175200.0,
+      "reference_time": 1770173700.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 700,
+      "start_time": 1770197100.0,
+      "end_time": 1770200100.0,
+      "reference_time": 1770198600.0,
+      "duration_minutes": 50.0
+    },
+    {
+      "index": 701,
+      "start_time": 1770205500.0,
+      "end_time": 1770207600.0,
+      "reference_time": 1770206400.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 702,
+      "start_time": 1770229800.0,
+      "end_time": 1770231900.0,
+      "reference_time": 1770230700.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 703,
+      "start_time": 1770244500.0,
+      "end_time": 1770248100.0,
+      "reference_time": 1770246300.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 704,
+      "start_time": 1770270000.0,
+      "end_time": 1770272700.0,
+      "reference_time": 1770271200.0,
+      "duration_minutes": 45.0
+    },
+    {
+      "index": 705,
+      "start_time": 1770279900.0,
+      "end_time": 1770282000.0,
+      "reference_time": 1770280800.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 706,
+      "start_time": 1770303900.0,
+      "end_time": 1770307500.0,
+      "reference_time": 1770305700.0,
+      "duration_minutes": 60.0
+    },
+    {
+      "index": 707,
+      "start_time": 1770329400.0,
+      "end_time": 1770331800.0,
+      "reference_time": 1770330600.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 708,
+      "start_time": 1770343200.0,
+      "end_time": 1770345000.0,
+      "reference_time": 1770344100.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 709,
+      "start_time": 1770365400.0,
+      "end_time": 1770367500.0,
+      "reference_time": 1770366300.0,
+      "duration_minutes": 35.0
+    },
+    {
+      "index": 710,
+      "start_time": 1770386100.0,
+      "end_time": 1770390900.0,
+      "reference_time": 1770388500.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 711,
+      "start_time": 1770751500.0,
+      "end_time": 1770752700.0,
+      "reference_time": 1770752100.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 712,
+      "start_time": 1770815100.0,
+      "end_time": 1770816900.0,
+      "reference_time": 1770816000.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 713,
+      "start_time": 1770901800.0,
+      "end_time": 1770903300.0,
+      "reference_time": 1770902400.0,
+      "duration_minutes": 25.0
+    },
+    {
+      "index": 714,
+      "start_time": 1770941400.0,
+      "end_time": 1770945900.0,
+      "reference_time": 1770943500.0,
+      "duration_minutes": 75.0
+    },
+    {
+      "index": 715,
+      "start_time": 1770988500.0,
+      "end_time": 1770989700.0,
+      "reference_time": 1770989100.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 716,
+      "start_time": 1771027500.0,
+      "end_time": 1771028700.0,
+      "reference_time": 1771028100.0,
+      "duration_minutes": 20.0
+    },
+    {
+      "index": 717,
+      "start_time": 1771074600.0,
+      "end_time": 1771079400.0,
+      "reference_time": 1771077000.0,
+      "duration_minutes": 80.0
+    },
+    {
+      "index": 718,
+      "start_time": 1771085100.0,
+      "end_time": 1771087500.0,
+      "reference_time": 1771086300.0,
+      "duration_minutes": 40.0
+    },
+    {
+      "index": 719,
+      "start_time": 1771090500.0,
+      "end_time": 1771092300.0,
+      "reference_time": 1771091400.0,
+      "duration_minutes": 30.0
+    },
+    {
+      "index": 720,
+      "start_time": 1771161300.0,
+      "end_time": 1771163100.0,
+      "reference_time": 1771162200.0,
+      "duration_minutes": 30.0
+    }
+  ]
+}
