@@ -1,0 +1,12 @@
+raw
+processed
+root
+*.jnk
+*~
+\#*\#
+out
+log
+err
+__pycache__
+setup_local.csh
+archive
