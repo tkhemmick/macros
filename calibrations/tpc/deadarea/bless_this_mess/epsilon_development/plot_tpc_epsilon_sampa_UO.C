@@ -1,0 +1,502 @@
+// ROOT: root -l -b -q 'plot_tpc_epsilon_sampa_UO.C(79513)'
+#include <TFile.h>
+#include <TH1.h>
+#include <TH2F.h>
+#include <TCanvas.h>
+#include <TStyle.h>
+#include <TTree.h>
+#include <TError.h>
+#include <TLine.h>
+#include <TString.h>
+#include <TPad.h>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <fstream>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
+namespace {
+std::vector<std::string> fields(const std::string& s) {
+  std::vector<std::string> v; std::stringstream ss(s); std::string x;
+  while(std::getline(ss,x,',')) {if(!x.empty()&&x.back()=='\r')x.pop_back();v.push_back(x);}
+  return v;
+}
+int column(const std::vector<std::string>& h, const std::vector<std::string>& choices) {
+  for(auto &name:choices) for(size_t i=0;i<h.size();++i) if(h[i]==name)return i;
+  return -1;
+}
+double median(std::vector<double> v) {
+  if(v.empty())return NAN;
+  auto m=v.size()/2;std::nth_element(v.begin(),v.begin()+m,v.end());
+  double result=v[m];
+  if(v.size()%2==0) {std::nth_element(v.begin(),v.begin()+m-1,v.end());result=(result+v[m-1])/2;}
+  return result;
+}
+}
+void plot_tpc_epsilon_sampa_UO(int run=79513, const char* mapfile="tpc_electronics_with_cdb.csv", const char* directory="TPCMON") {
+  TH1::AddDirectory(false);
+  std::ifstream in(mapfile);std::string line;
+  if(!in||!std::getline(in,line)){Error("plot_tpc_epsilon","Cannot read mapping CSV");return;}
+  auto h=fields(line);
+  int ce=column(h,{"ebdc","EBDC"}),cs=column(h,{"server_id"});
+  int cx=column(h,{"poms_x"}),cb=column(h,{"root_bin"});
+  int cl=column(h,{"layer","cdb_layer"}),cside=column(h,{"side"});
+  int cphi=column(h,{"phi","cdb_phi"});
+  if((ce<0&&cs<0)||(cx<0&&cb<0)||cl<0||cphi<0) {
+    std::cerr<<"CSV headers:";for(auto &x:h)std::cerr<<" ["<<x<<"]";
+    std::cerr<<"\nNeed ebdc or server_id; poms_x or root_bin; layer and phi.\n";return;
+  }
+  std::array<std::array<int,6656>,24> layer,side,phiIndex;
+  std::array<std::array<double,6656>,24> localPhi;
+  for(auto &v:layer)v.fill(-1);
+  for(auto &v:side)v.fill(-1);
+  for(auto &v:phiIndex)v.fill(-1);
+  int rows=0,duplicate=0,tracking=0,other=0;
+  while(std::getline(in,line)) {
+    if(line.empty())continue;
+    auto f=fields(line);
+    try {
+      int e=ce>=0?std::stoi(f.at(ce)):std::stoi(f.at(cs))%24;
+      int b=cx>=0?std::stoi(f.at(cx))+1:std::stoi(f.at(cb));
+      int l=std::stoi(f.at(cl));int s=cside>=0?std::stoi(f.at(cside)):(e<12?1:0);
+      if(e<0||e>=24||b<1||b>6656||s<0||s>1) {Error("plot_tpc_epsilon","Invalid mapping entry");return;}
+      if(layer[e][b-1]>=0){++duplicate;continue;}
+      layer[e][b-1]=l;side[e][b-1]=s;
+      localPhi[e][b-1]=std::stod(f.at(cphi));
+      if(l>=7&&l<=54)++tracking;else ++other;
+      ++rows;
+    } catch(...) {Error("plot_tpc_epsilon","CSV parse error at data row %d",rows+1);return;}
+  }
+  std::cout<<"Map: "<<rows<<" entries, "<<tracking<<" tracking, "<<other
+           <<" antenna/other, "<<duplicate<<" duplicates\n";
+  if(tracking!=24*6624||duplicate) Warning("plot_tpc_epsilon","Unexpected map totals; check mapping");
+
+  // Within each module (EBDC) and layer, sort the CDB local phi coordinates.
+  // Only the two ends matter for category selection, so orientation is irrelevant.
+  // Abort on unexpected multiplicities rather than silently misidentify edge pads.
+  for(int e=0;e<24;++e)for(int l=7;l<=54;++l){
+    std::vector<std::pair<double,int>> pads;
+    for(int b=0;b<6656;++b)if(layer[e][b]==l) pads.emplace_back(localPhi[e][b],b);
+    int expected=(l<=22?94:(l<=38?128:192));
+    if((int)pads.size()!=expected){
+      Error("plot_tpc_epsilon","EBDC %d layer %d: %zu pads, expected %d",e,l,pads.size(),expected);return;
+    }
+    std::sort(pads.begin(),pads.end());
+    for(int i=1;i<expected;++i)if(std::abs(pads[i].first-pads[i-1].first)<1e-10){
+      Error("plot_tpc_epsilon","Duplicate phi at EBDC %d layer %d",e,l);return;
+    }
+    for(int i=0;i<expected;++i)phiIndex[e][pads[i].second]=i;
+  }
+
+  std::array<std::unique_ptr<TH1>,24> response;
+  for(int e=0;e<24;++e) {
+    std::unique_ptr<TFile> a(TFile::Open(Form("%s/Run_%d-TPCMON_%d.root",directory,run,e)));
+    std::unique_ptr<TFile> b(TFile::Open(Form("%s/Run_%d-TPCMON_%d.root",directory,run,e+24)));
+    if(!a||a->IsZombie()||!b||b->IsZombie()){Error("plot_tpc_epsilon","Cannot read server pair %d,%d",e,e+24);return;}
+    auto p0=dynamic_cast<TH1*>(a->Get("Channels_in_Packet"));
+    auto p1=dynamic_cast<TH1*>(b->Get("Channels_in_Packet"));
+    auto n0=dynamic_cast<TH1*>(a->Get("Channels_Always"));
+    auto n1=dynamic_cast<TH1*>(b->Get("Channels_Always"));
+    if(!p0||!p1||!n0||!n1||p0->GetNbinsX()!=6656||p1->GetNbinsX()!=6656) {
+      Error("plot_tpc_epsilon","Missing or invalid histogram in pair %d,%d",e,e+24);return;
+    }
+    double d0=n0->GetBinContent(1),d1=n1->GetBinContent(1);
+    if(d0<=0||d1<=0){Error("plot_tpc_epsilon","Zero event count in pair %d,%d",e,e+24);return;}
+    response[e].reset(dynamic_cast<TH1*>(p0->Clone(Form("response_ebdc%02d",e))));
+    std::unique_ptr<TH1> partner(dynamic_cast<TH1*>(p1->Clone("partner")));
+    response[e]->Scale(1./d0);partner->Scale(1./d1);response[e]->Add(partner.get());
+  }
+
+  std::array<std::array<std::vector<double>,55>,2> values;
+  for(int e=0;e<24;++e)for(int b=1;b<=6656;++b){
+    int l=layer[e][b-1],s=side[e][b-1];
+    if(l>=7&&l<=54&&s>=0&&s<=1)values[s][l].push_back(response[e]->GetBinContent(b));
+  }
+  double med[2][55]={{0}};
+  for(int s=0;s<2;++s)for(int l=7;l<=54;++l)med[s][l]=median(values[s][l]);
+  const int mc_sectors[12]={5,4,3,2,1,0,11,10,9,8,7,6};
+  const char* categories[4]={"inclusive","safe","near_edge","edge"};
+  const char* sides[2]={"south","north"};
+  std::array<std::array<std::unique_ptr<TH2F>,4>,2> plots;
+  std::vector<std::unique_ptr<TH1F>> perlayer;
+  std::array<std::array<std::unique_ptr<TH2F>,12>,2> sectorSafe;
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec) {
+    sectorSafe[s][sec].reset(new TH2F(
+      Form("%s_sector%02d_safe",sides[s],sec),
+      Form("Run %d %s sector %d: safe pads;Layer;Fractional response #epsilon",run,s?"North":"South",sec),
+      52,4.5,56.5,256,-0.2,3));
+  }
+  for(int s=0;s<2;++s)for(int k=0;k<4;++k){
+    plots[s][k].reset(new TH2F(Form("%s_%s",sides[s],categories[k]),
+      Form("Run %d %s: %s;Layer;Fractional response #epsilon",run,s?"North":"South",categories[k]),
+      52,4.5,56.5,256,-0.2,3));
+    for(int l=7;l<=54;++l)perlayer.emplace_back(new TH1F(
+      Form("epsilon_%s_layer%02d_%s",sides[s],l,categories[k]),
+      Form("%s layer %d (%s);#epsilon;Pads",s?"North":"South",l,categories[k]),256,-0.2,3));
+  }
+  // HV stripes: 8 R1 (two layers each), 16 R2 (one layer each),
+  // 32 R3 (two phi halves per layer). All tracking pads are included.
+  // Stripe bins 1..8 = R1, 9..24 = R2, 25..56 = R3.
+  std::array<std::array<std::unique_ptr<TH1F>,12>,2> hvFraction;
+  int hvTotal[2][12][56] = {{{0}}};
+  int hvDead[2][12][56] = {{{0}}};
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec){
+    hvFraction[s][sec].reset(new TH1F(
+      Form("%s_sector%02d_hv_dead_fraction",sides[s],sec),
+      Form("Run %d %s sector %d: HV stripes;HV stripe;Fraction with #epsilon < 0.20",
+           run,s?"North":"South",sec),56,0.5,56.5));
+    for(int j=0;j<56;++j){
+      TString label;
+      if(j<8) label=Form("R1-%d",j+1);
+      else if(j<24) label=Form("R2-%d",j-7);
+      else label=Form("R3-%d%c",(j-24)/2+1,(j%2?'b':'a'));
+      hvFraction[s][sec]->GetXaxis()->SetBinLabel(j+1,label);
+    }
+    hvFraction[s][sec]->SetMinimum(0.0);
+    hvFraction[s][sec]->SetMaximum(1.05);
+  }
+  int t_side,t_ebdc,t_sector,t_bin,t_layer,t_phiIndex,t_category;
+  float t_response,t_epsilon;
+  TTree channels("channels","All physical pad responses, including zeros");
+  channels.Branch("side",&t_side);channels.Branch("ebdc",&t_ebdc);
+  channels.Branch("sector",&t_sector);
+  channels.Branch("root_bin",&t_bin);channels.Branch("layer",&t_layer);
+  channels.Branch("phiIndex",&t_phiIndex);
+  // category: 1=safe, 2=near edge, 3=edge; 0 is inclusive histogram only.
+  channels.Branch("category",&t_category);
+  channels.Branch("response",&t_response);channels.Branch("epsilon",&t_epsilon);
+  long long counts[2][4]={{0}};
+  for(int e=0;e<24;++e)for(int b=1;b<=6656;++b){
+    int l=layer[e][b-1],s=side[e][b-1];if(l<7||l>54||s<0||s>1)continue;
+    int nphi=(l<=22?94:(l<=38?128:192));
+    int idx=phiIndex[e][b-1];
+    int category=(idx==0||idx==nphi-1)?3:((idx==1||idx==nphi-2)?2:1);
+    double r=response[e]->GetBinContent(b),ep=med[s][l]>0?r/med[s][l]:NAN;
+    int sector=mc_sectors[e%12];
+    t_side=s;t_ebdc=e;t_sector=sector;t_bin=b;t_layer=l;t_phiIndex=idx;t_category=category;
+    t_response=r;t_epsilon=ep;channels.Fill();
+    // Use the original inclusive layer-side median for every pad category.
+    // R3 halves are defined by sorted local phiIndex 0..95 and 96..191.
+    int hv=(l<=22 ? (l-7)/2 : (l<=38 ? 8+(l-23) : 24+2*(l-39)+(idx>=96)));
+    ++hvTotal[s][sector][hv];
+    if(std::isfinite(ep) && ep<0.20) ++hvDead[s][sector][hv];
+
+    if(!std::isfinite(ep))continue;
+    plots[s][0]->Fill(l,ep);plots[s][category]->Fill(l,ep);
+    if(category==1)sectorSafe[s][sector]->Fill(l,ep);
+    perlayer[(s*4)*48+l-7]->Fill(ep);
+    perlayer[(s*4+category)*48+l-7]->Fill(ep);
+    ++counts[s][0];++counts[s][category];
+  }
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec)for(int j=0;j<56;++j){
+    const int n=hvTotal[s][sec][j],d=hvDead[s][sec][j];
+    if(n==0){
+      Warning("plot_tpc_epsilon","No pads in %s sector %d stripe %d",sides[s],sec,j+1);
+      continue;
+    }
+    hvFraction[s][sec]->SetBinContent(j+1,double(d)/n);
+    // Bin errors show binomial counting uncertainty (descriptive only).
+    double f=double(d)/n;
+    hvFraction[s][sec]->SetBinError(j+1,std::sqrt(f*(1-f)/n));
+  }
+  // Stage 1: decide the HV mask from all tracking pads, not just safe pads.
+  // Stage 2: evaluate FEE performance only among pads not shadowed by HV.
+  bool hvMasked[2][12][56] = {{{false}}};
+  int maskedStripes=0;
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec)for(int j=0;j<56;++j){
+    if(hvTotal[s][sec][j]>0 && double(hvDead[s][sec][j])/hvTotal[s][sec][j]>0.95){
+      hvMasked[s][sec][j]=true;
+      ++maskedStripes;
+    }
+  }
+  // The FEE number is local to the EBDC. The raw FEE is recovered
+  // from the inverse of the existing electronics permutation.
+  const int feeTransform[26]={10,11,0,2,1,25,23,24,22,21,20,6,7,3,13,12,5,4,9,8,14,16,15,17,19,18};
+  int inverseFee[26];
+  for(int fee=0;fee<26;++fee) inverseFee[feeTransform[fee]]=fee;
+  int feeTracking[24][26]={{0}},feeShadowed[24][26]={{0}};
+  int feeEligible[24][26]={{0}},feeBad[24][26]={{0}};
+  int feeZero[24][26]={{0}};
+  std::array<std::array<std::unique_ptr<TH1F>,12>,2> feeFraction,feeBadCount,feeEligibleCount;
+  for(int e=0;e<24;++e)for(int b=1;b<=6656;++b){
+    const int l=layer[e][b-1],s=side[e][b-1];
+    if(l<7||l>54||s<0||s>1)continue;
+    const int sec=mc_sectors[e%12],idx=phiIndex[e][b-1];
+    const int hv=(l<=22?(l-7)/2:(l<=38?8+l-23:24+2*(l-39)+(idx>=96)));
+    const int transformedFee=(b-1)/256;
+    const int fee=inverseFee[transformedFee];
+    ++feeTracking[e][fee];
+    if(hvMasked[s][sec][hv]){++feeShadowed[e][fee];continue;}
+    ++feeEligible[e][fee];
+    const double r=response[e]->GetBinContent(b);
+    const double ep=med[s][l]>0?r/med[s][l]:NAN;
+    if(std::isfinite(ep)&&ep<0.20)++feeBad[e][fee];
+    if(r==0)++feeZero[e][fee];
+  }
+  for(int e=0;e<24;++e){
+    const int s=e<12?1:0,sec=mc_sectors[e%12];
+    feeFraction[s][sec].reset(new TH1F(
+      Form("%s_sector%02d_fee_bad_fraction",sides[s],sec),
+      Form("Run %d %s sector %d: eligible FEE bad fraction;Raw FEE;Fraction with #epsilon < 0.20",run,sides[s],sec),26,-0.5,25.5));
+    feeBadCount[s][sec].reset(new TH1F(
+      Form("%s_sector%02d_fee_bad_count",sides[s],sec),
+      Form("Run %d %s sector %d: bad eligible pads;Raw FEE;Bad eligible pads",run,sides[s],sec),26,-0.5,25.5));
+    feeEligibleCount[s][sec].reset(new TH1F(
+      Form("%s_sector%02d_fee_eligible_count",sides[s],sec),
+      Form("Run %d %s sector %d: eligible pads;Raw FEE;Eligible pads",run,sides[s],sec),26,-0.5,25.5));
+    feeFraction[s][sec]->SetMinimum(0);feeFraction[s][sec]->SetMaximum(1.05);
+    for(int fee=0;fee<26;++fee){
+      int n=feeEligible[e][fee],d=feeBad[e][fee];
+      feeFraction[s][sec]->SetBinContent(fee+1,n?double(d)/n:0);
+      feeBadCount[s][sec]->SetBinContent(fee+1,d);
+      feeEligibleCount[s][sec]->SetBinContent(fee+1,n);
+    }
+  }
+  // Diagnostic only: residual poorly responding SAFE pads after HV and FEE masks.
+  // Module = (side, offline sector, radial region R1/R2/R3).
+  // HV/FEE decisions remain unchanged and are calculated from all tracking pads.
+  int moduleEligible[2][12][3]={{{0}}};
+  int moduleUO[2][12][3]={{{0}}};
+  int moduleHV[2][12][3]={{{0}}};
+  int moduleFEE[2][12][3]={{{0}}};
+  for(int e=0;e<24;++e)for(int b=1;b<=6656;++b){
+    const int l=layer[e][b-1],s=side[e][b-1];
+    if(l<7||l>54||s<0||s>1)continue;
+    const int sec=mc_sectors[e%12],idx=phiIndex[e][b-1];
+    const int region=l<=22?0:(l<=38?1:2);
+    const int hv=l<=22?(l-7)/2:(l<=38?8+l-23:24+2*(l-39)+(idx>=96));
+    const int fee=inverseFee[(b-1)/256];
+    if(hvMasked[s][sec][hv]){++moduleHV[s][sec][region];continue;}
+    if(feeEligible[e][fee]>0 &&
+       double(feeBad[e][fee])/feeEligible[e][fee]>0.95){
+      ++moduleFEE[s][sec][region];continue;
+    }
+    // Module UO diagnostic uses safe pads only: exclude edge and near-edge.
+    const int nphi=(l<=22?94:(l<=38?128:192));
+    if(idx<2 || idx>=nphi-2)continue;
+    ++moduleEligible[s][sec][region];
+    const double r=response[e]->GetBinContent(b);
+    const double ep=med[s][l]>0?r/med[s][l]:NAN;
+    if(std::isfinite(ep)&&ep<0.20)++moduleUO[s][sec][region];
+  }
+  // SAMPA diagnostic: group safe, HV/FEE-eligible pads by (module, raw FEE, SAMPA).
+  // SAMPA = floor(fee_channel / 32), 8 per FEE.
+  int sampaEligible[2][12][3][26][8]={{{{{0}}}}};
+  int sampaUO[2][12][3][26][8]={{{{{0}}}}};
+  int feeRegionCount[2][12][3][26]={{{{0}}}};
+  for(int e=0;e<24;++e)for(int b=1;b<=6656;++b){
+    const int l=layer[e][b-1],sideValue=side[e][b-1];
+    if(l<7||l>54||sideValue<0||sideValue>1)continue;
+    const int sec=mc_sectors[e%12],idx=phiIndex[e][b-1];
+    const int region=l<=22?0:(l<=38?1:2);
+    const int hv=l<=22?(l-7)/2:(l<=38?8+l-23:24+2*(l-39)+(idx>=96));
+    const int rawFee=inverseFee[(b-1)/256];
+    const int sampa=((b-1)%256)/32;
+    ++feeRegionCount[sideValue][sec][region][rawFee];
+    if(hvMasked[sideValue][sec][hv])continue;
+    if(feeEligible[e][rawFee]>0 &&
+       double(feeBad[e][rawFee])/feeEligible[e][rawFee]>0.95)continue;
+    const int nphi=l<=22?94:(l<=38?128:192);
+    if(idx<2||idx>=nphi-2)continue;
+    ++sampaEligible[sideValue][sec][region][rawFee][sampa];
+    const double responseValue=response[e]->GetBinContent(b);
+    const double ep=med[sideValue][l]>0?responseValue/med[sideValue][l]:NAN;
+    if(std::isfinite(ep)&&ep<0.20)++sampaUO[sideValue][sec][region][rawFee][sampa];
+  }
+  std::array<std::array<std::array<std::unique_ptr<TH2F>,3>,12>,2> sampaFraction;
+  std::ofstream sampaCsv(Form("tpc_sampa_uo_%d.csv",run));
+  sampaCsv<<"run,side,sector,region,fee_position,raw_fee,sampa,eligible_safe,uo_safe,uo_fraction,status\n";
+  for(int sideValue=0;sideValue<2;++sideValue)for(int sec=0;sec<12;++sec)for(int region=0;region<3;++region){
+    const int expected=region==0?6:(region==1?8:12);
+    std::vector<int> fees;
+    for(int rawFee=0;rawFee<26;++rawFee)
+      if(feeRegionCount[sideValue][sec][region][rawFee])fees.push_back(rawFee);
+    if((int)fees.size()!=expected){
+      Error("plot_tpc_epsilon_sampa_UO","%s sector %d R%d: %zu FEEs, expected %d",
+            sides[sideValue],sec,region+1,fees.size(),expected);return;
+    }
+    auto &hist=sampaFraction[sideValue][sec][region];
+    hist.reset(new TH2F(Form("sampa_uo_%s_sec%02d_R%d",sides[sideValue],sec,region+1),
+      Form("Run %d %s sector %d R%d: safe-pad UO;Raw FEE;SAMPA (0-7)",run,sides[sideValue],sec,region+1),
+      expected,0.5,expected+0.5,8,-0.5,7.5));
+    hist->SetMinimum(0.);hist->SetMaximum(1.);
+    for(int position=0;position<expected;++position){
+      const int rawFee=fees[position];
+      hist->GetXaxis()->SetBinLabel(position+1,Form("%d",rawFee));
+      for(int chip=0;chip<8;++chip){
+        const int n=sampaEligible[sideValue][sec][region][rawFee][chip];
+        const int d=sampaUO[sideValue][sec][region][rawFee][chip];
+        const double fraction=n?double(d)/n:0.;
+        hist->SetBinContent(position+1,chip+1,fraction);
+        sampaCsv<<run<<','<<sideValue<<','<<sec<<','<<region+1<<','<<position+1
+                <<','<<rawFee<<','<<chip<<','<<n<<','<<d<<','<<fraction
+                <<','<<(n?"assessable":"zero_eligible")<<'\n';
+      }
+    }
+  }
+  sampaCsv.close();
+  std::array<std::unique_ptr<TH1F>,3> moduleFraction;
+  for(int r=0;r<3;++r){
+    moduleFraction[r].reset(new TH1F(
+      Form("module_R%d_unexplained_fraction",r+1),
+      Form("Run %d R%d: safe-pad unexplained outages after HV/FEE masking;Module (side, sector);UO / eligible pads",run,r+1),
+      24,0.5,24.5));
+    moduleFraction[r]->SetMinimum(0.);
+    for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec){
+      const int bin=(s==1?0:12)+sec+1; // North sectors 0..11, then South 0..11
+      moduleFraction[r]->GetXaxis()->SetBinLabel(bin,Form("%c%d",s?'N':'S',sec));
+      const int n=moduleEligible[s][sec][r];
+      if(n){
+        const double f=double(moduleUO[s][sec][r])/n;
+        moduleFraction[r]->SetBinContent(bin,f);
+        moduleFraction[r]->SetBinError(bin,std::sqrt(f*(1-f)/n));
+      }else{
+        Warning("plot_tpc_epsilon","Module %c sector %d R%d has no eligible pads",s?'N':'S',sec,r+1);
+      }
+    }
+  }
+  std::ofstream moduleCsv(Form("tpc_module_uo_safe_%d.csv",run));
+  moduleCsv<<"run,side,sector,region,hv_masked_all_pads,fee_masked_after_hv_all_pads,eligible_safe,unexplained_outages_safe,uo_fraction_safe,status\n";
+  for(int s=1;s>=0;--s)for(int sec=0;sec<12;++sec)for(int r=0;r<3;++r){
+    const int n=moduleEligible[s][sec][r];
+    moduleCsv<<run<<','<<s<<','<<sec<<','<<r+1<<','<<moduleHV[s][sec][r]
+             <<','<<moduleFEE[s][sec][r]<<','<<n<<','<<moduleUO[s][sec][r]<<',';
+    if(n)moduleCsv<<double(moduleUO[s][sec][r])/n<<",assessable\n";
+    else moduleCsv<<"NA,not_assessable\n";
+  }
+  std::ofstream maskCsv(Form("tpc_hv_mask_%d.csv",run));
+  maskCsv<<"run,side,sector,hv_bin,region,stripe,half,n_pads,n_bad,f_bad,masked\n";
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec)for(int j=0;j<56;++j){
+    const int region=j<8?1:(j<24?2:3);
+    const int stripe=j<8?j+1:(j<24?j-7:(j-24)/2+1);
+    const char half=j<24?'-':(j%2?'b':'a');
+    const int n=hvTotal[s][sec][j],d=hvDead[s][sec][j];
+    maskCsv<<run<<','<<s<<','<<sec<<','<<j+1<<','<<region<<','<<stripe<<','<<half
+           <<','<<n<<','<<d<<','<<(n?double(d)/n:0)<<','<<int(hvMasked[s][sec][j])<<'\n';
+  }
+  std::ofstream feeCsv(Form("tpc_fee_fraction_%d.csv",run));
+  feeCsv<<"run,side,sector,ebdc,raw_fee,tracking_pads,hv_shadowed,eligible_pads,bad_eligible,zero_eligible,bad_fraction,status\n";
+  for(int e=0;e<24;++e)for(int fee=0;fee<26;++fee){
+    const int s=e<12?1:0,sec=mc_sectors[e%12];
+    const int n=feeEligible[e][fee];
+    feeCsv<<run<<','<<s<<','<<sec<<','<<e<<','<<fee<<','<<feeTracking[e][fee]
+          <<','<<feeShadowed[e][fee]<<','<<n<<','<<feeBad[e][fee]<<','<<feeZero[e][fee]<<',';
+    if(n)feeCsv<<double(feeBad[e][fee])/n<<",assessable\n";
+    else feeCsv<<"NA,not_assessable\n";
+  }
+  TFile output(Form("tpc_epsilon_%d.root",run),"RECREATE");
+  channels.Write();
+  for(auto &v:response)v->Write();
+  for(auto &v:perlayer)v->Write();
+  for(int s=0;s<2;++s)for(int k=0;k<4;++k)plots[s][k]->Write();
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec)sectorSafe[s][sec]->Write();
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec)hvFraction[s][sec]->Write();
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec){
+    feeFraction[s][sec]->Write();feeBadCount[s][sec]->Write();feeEligibleCount[s][sec]->Write();
+  }
+  for(auto &h:moduleFraction)h->Write();
+  for(auto &sideSet:sampaFraction)for(auto &sectorSet:sideSet)for(auto &h:sectorSet)h->Write();
+  output.Close();
+  gStyle->SetOptStat(0);
+  TCanvas canvas("c","TPC epsilon by pad category",1500,1050);
+  canvas.Divide(2,2);
+  canvas.Print(Form("tpc_epsilon_%d.pdf[",run));
+  for(int s=1;s>=0;--s){
+    for(int k=0;k<4;++k){
+      canvas.cd(k+1);gPad->SetLogz();gPad->SetRightMargin(.14);
+      plots[s][k]->SetMinimum(1);plots[s][k]->Draw("COLZ");
+    }
+    canvas.Print(Form("tpc_epsilon_%d.pdf",run));
+  }
+  // Append one 12-sector safe-pad diagnostic page for each side.
+  TCanvas sectorsCanvas("c_sectors","Safe-pad response by sector",1800,1250);
+  sectorsCanvas.Divide(4,3);
+  for(int s=1;s>=0;--s){
+    for(int sec=0;sec<12;++sec){
+      sectorsCanvas.cd(sec+1);gPad->SetLogz();gPad->SetRightMargin(.13);
+      sectorSafe[s][sec]->SetMinimum(1);
+      sectorSafe[s][sec]->Draw("COLZ");
+    }
+    sectorsCanvas.Print(Form("tpc_epsilon_%d.pdf",run));
+  }
+  // Two extra PDF pages: one HV dead-fraction panel per sector, by side.
+  TCanvas hvCanvas("c_hv","Certainly-dead fraction by HV stripe",1800,1250);
+  hvCanvas.Divide(4,3);
+  for(int s=1;s>=0;--s){
+    for(int sec=0;sec<12;++sec){
+      hvCanvas.cd(sec+1);gPad->SetLogz(false);gPad->SetRightMargin(.04);
+      gPad->SetBottomMargin(.19);
+      auto* hist=hvFraction[s][sec].get();
+      hist->GetXaxis()->SetLabelSize(.035);
+      hist->GetXaxis()->LabelsOption("v");
+      hist->GetYaxis()->SetTitleSize(.05);
+      hist->GetYaxis()->SetLabelSize(.045);
+      hist->SetLineColor(kBlue+1);
+      hist->SetFillColor(kAzure-9);
+      hist->Draw("HIST");
+    }
+    hvCanvas.Print(Form("tpc_epsilon_%d.pdf",run));
+  }
+  // Two more PDF pages: eligible FEE bad fractions after HV masking.
+  TCanvas feeCanvas("c_fee","FEE bad fraction excluding HV-shadowed pads",1800,1250);
+  feeCanvas.Divide(4,3);
+  for(int s=1;s>=0;--s){
+    for(int sec=0;sec<12;++sec){
+      feeCanvas.cd(sec+1);gPad->SetLogz(false);gPad->SetRightMargin(.05);
+      auto* hist=feeFraction[s][sec].get();
+      hist->SetLineColor(kBlue+1);hist->SetFillColor(kAzure-9);
+      hist->Draw("HIST");
+    }
+    feeCanvas.Print(Form("tpc_epsilon_%d.pdf",run));
+  }
+  // Three module-wide UO diagnostic plots, no module-level masking.
+  TCanvas moduleCanvas("c_module_uo","Unexplained outages by module",1600,1150);
+  moduleCanvas.Divide(1,3);
+  for(int r=0;r<3;++r){
+    moduleCanvas.cd(r+1);gPad->SetBottomMargin(.16);
+    auto* hist=moduleFraction[r].get();
+    hist->SetLineColor(kBlue+1);hist->SetFillColor(kAzure-9);
+    hist->GetXaxis()->SetLabelSize(.05);
+    hist->Draw("HIST");
+  }
+  moduleCanvas.Print(Form("tpc_epsilon_%d.pdf",run));
+  // Six PDF pages: each side and region, with 12 module SAMPA maps.
+  TCanvas sampaCanvas("c_sampa_uo","SAMPA-level unexplained outages",1800,1250);
+  sampaCanvas.Divide(4,3);
+  for(int sideValue=1;sideValue>=0;--sideValue)for(int region=0;region<3;++region){
+    for(int sec=0;sec<12;++sec){
+      sampaCanvas.cd(sec+1);
+      gPad->SetLogz(false);gPad->SetRightMargin(.14);gPad->SetBottomMargin(.16);
+      auto* hist=sampaFraction[sideValue][sec][region].get();
+      hist->GetXaxis()->SetLabelSize(.055);
+      hist->GetYaxis()->SetLabelSize(.055);
+      hist->GetZaxis()->SetLabelSize(.045);
+      hist->Draw("COLZ");
+    }
+    sampaCanvas.Print(Form("tpc_epsilon_%d.pdf",run));
+  }
+  // Machine-readable counts for future decisions; no stripe is killed here.
+  std::ofstream hvCsv(Form("tpc_hv_dead_fraction_%d.csv",run));
+  hvCsv<<"run,side,sector,hv_bin,region,stripe,half,n_pads,n_certainly_dead,fraction\n";
+  for(int s=0;s<2;++s)for(int sec=0;sec<12;++sec)for(int j=0;j<56;++j){
+    int region=j<8?1:(j<24?2:3);
+    int stripe=j<8?j+1:(j<24?j-7:(j-24)/2+1);
+    char half=j<24?'-':(j%2?'b':'a');
+    int n=hvTotal[s][sec][j],d=hvDead[s][sec][j];
+    hvCsv<<run<<','<<s<<','<<sec<<','<<j+1<<','<<region<<','<<stripe<<','<<half
+         <<','<<n<<','<<d<<','<<(n?double(d)/n:0)<<'\n';
+  }
+  canvas.Print(Form("tpc_epsilon_%d.pdf]",run));
+  for(int s=1;s>=0;--s){
+    std::cout<<(s?"North":"South")<<" counts: ";
+    for(int k=0;k<4;++k)std::cout<<categories[k]<<"="<<counts[s][k]<<" ";
+    std::cout<<"\n";
+  }
+  for(int s=1;s>=0;--s)for(int l=7;l<=54;++l)
+    std::cout<<(s?"N":"S")<<" layer "<<l<<" pads "<<values[s][l].size()<<" median "<<med[s][l]<<"\n";
+  std::cout<<"Masked "<<maskedStripes<<" HV stripes. Wrote tpc_epsilon_"<<run<<".root, .pdf (15 pages), tpc_hv_dead_fraction_"<<run<<".csv, tpc_hv_mask_"<<run<<".csv, tpc_fee_fraction_"<<run<<".csv, tpc_module_uo_safe_"<<run<<".csv, tpc_sampa_uo_"<<run<<".csv\n";
+}
