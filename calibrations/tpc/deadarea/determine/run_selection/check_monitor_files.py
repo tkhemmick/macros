@@ -4,7 +4,7 @@ from collections import defaultdict
 
 available = defaultdict(set)
 
-with open("MonitoredRuns.txt") as f:
+with open("../../onlmon/monitor_stats/MonitoredRuns.txt") as f:
     for line in f:
         m = re.fullmatch(r"Run_(\d+)-TPCMON_(\d+)\.root", line.strip())
         if m:
@@ -12,13 +12,13 @@ with open("MonitoredRuns.txt") as f:
             if 0 <= server < 48:
                 available[run].add(server)
 
-with open("alltpc_runlist_PRUNED.txt") as f:
+with open("../../alltpc_runlist_CANDIDATES.txt") as f:
     runs = [int(line.strip()) for line in f if line.strip()]
 
 complete = []
 incomplete = []
 
-with open("tpcmon_file_completeness.csv", "w") as csv:
+with open("../../onlmon/monitor_stats/tpcmon_file_completeness.csv", "w") as csv:
     csv.write("run,n_files,missing_servers\n")
 
     for run in runs:
@@ -32,11 +32,11 @@ with open("tpcmon_file_completeness.csv", "w") as csv:
         else:
             complete.append(run)
 
-with open("alltpc_runlist_FILES_COMPLETE.txt", "w") as f:
+with open("../../onlmon/monitor_stats/alltpc_runlist_FILES_COMPLETE.txt", "w") as f:
     for run in complete:
         f.write(f"{run}\n")
 
-with open("alltpc_runlist_FILES_INCOMPLETE.txt", "w") as f:
+with open("../../onlmon/monitor_stats/alltpc_runlist_FILES_INCOMPLETE.txt", "w") as f:
     for run in incomplete:
         f.write(f"{run}\n")
 

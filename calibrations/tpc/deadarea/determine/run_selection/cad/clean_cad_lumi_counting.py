@@ -4,8 +4,8 @@ import csv
 from datetime import datetime, timezone
 
 
-INPUT_FILE = "cad_lumi_counting.csv"
-OUTPUT_FILE = "cad_lumi_counting_clean.csv"
+INPUT_FILE = "../../../onlmon/monitor_stats/cad/cad_lumi_counting.csv"
+OUTPUT_FILE = "../../../onlmon/monitor_stats/cad/cad_lumi_counting_clean.csv"
 
 
 # ----------------------------------------------------------------------

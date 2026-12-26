@@ -3,9 +3,9 @@
 from pathlib import Path
 import csv
 
-runlist = Path('alltpc_runlist_PRUNED.txt')
-base = Path('TPCMON')
-out = Path('onlmon/monitor_stats')
+runlist = Path('../../alltpc_runlist_PRUNED.txt')
+base = Path('../../TPCMON')
+out = Path('../../onlmon/monitor_stats')
 out.mkdir(parents=True, exist_ok=True)
 
 runs = sorted({int(line.split()[0]) for line in runlist.read_text().splitlines()

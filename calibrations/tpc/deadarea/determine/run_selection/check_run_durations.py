@@ -6,7 +6,7 @@ from sqlalchemy import create_engine, text
 
 DATABASE = "postgresql://phnxrc@sphnxdaqdbreplica.sdcc.bnl.gov/daq"
 
-with open("alltpc_runlist_PRUNED.txt") as f:
+with open("../../alltpc_runlist_CANDIDATES.txt") as f:
     runs = sorted({int(line.strip()) for line in f if line.strip()})
 
 engine = create_engine(DATABASE)
@@ -29,8 +29,8 @@ engine.dispose()
 
 results = {int(r.runnumber): r for r in rows}
 
-with open("run_durations.csv", "w", newline="") as f:
-    writer = csv.writer(f)
+with open("../../onlmon/monitor_stats/run_durations.csv", "w", newline="") as f:
+    writer = csv.writer(f, lineterminator='\n')
     writer.writerow(["run", "begin", "end", "duration_seconds"])
 
     for run in runs:

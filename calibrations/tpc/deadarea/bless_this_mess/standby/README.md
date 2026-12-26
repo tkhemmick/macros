@@ -4,6 +4,8 @@
 
 This directory preserves software developed to identify periods of TPC GEM standby voltage and establish stable reference times for investigations of GEM behavior.
 
+An important application of the standby reference measurements was the determination of the number of inactive GEM stripes from GEM current draw. This approach was superseded by the final dead-channel determination algorithm, which identifies inactive GEM stripes directly from missing detector response in the TPCMON histograms. Consequently, neither GEM current measurements nor standby reference currents are required by the final calibration procedure.
+
 This machinery is not required for the final dead-channel calibration procedure.
 
 ## Standby Run Exclusions
@@ -46,3 +48,9 @@ The initial reference module voltage history was not located. The initial retrie
 This directory is retained for historical reference. Its software is not an operational dependency of dead-channel calibration or validation.
 
 No further path maintenance, external database retrieval, or execution testing is required. This directory is not intended for inclusion in the collaboration repository.
+
+## Relocated CAD utilities
+
+The scripts `fetch_cad_lumi_counting.py` and `clean_cad_lumi_counting.py` were originally developed during the standby investigation. Although the standby-based dead-channel determination method was abandoned, these scripts provided useful CAD store information for subsequent run-selection diagnostics.
+
+They have therefore been relocated to `determine/run_selection/cad/`, where they form part of a fully validated, independent CAD information package. No operational dependency on this historical archive remains.

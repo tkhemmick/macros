@@ -3,6 +3,7 @@
 import requests
 import json
 import csv
+from pathlib import Path
 from datetime import datetime, timezone
 
 
@@ -31,7 +32,10 @@ MONTHS = [
 
 STEP = "5m"
 
-OUTPUT_CSV = "cad_lumi_counting.csv"
+OUTPUT_DIR = Path("../../../onlmon/monitor_stats/cad/live")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+OUTPUT_CSV = OUTPUT_DIR / "cad_lumi_counting.csv"
 
 
 # ----------------------------------------------------------------------
@@ -44,7 +48,7 @@ total_series = 0
 
 for begin, end, tag in MONTHS:
 
-    raw_file = f"cad_lumi_counting_raw_{tag}.json"
+    raw_file = OUTPUT_DIR / f"cad_lumi_counting_raw_{tag}.json"
 
     params = {
         "query": QUERY,
