@@ -1,4 +1,3 @@
-
 #!/bin/tcsh -f
 
 # Create the external working directories needed for TPC
@@ -46,6 +45,7 @@ set directories = ( \
     onlmon \
     onlmon/csv \
     onlmon/root \
+    onlmon/monitor_stats \
     DeadAnalysis \
     DeadAnalysis/CDB_Files \
     out \

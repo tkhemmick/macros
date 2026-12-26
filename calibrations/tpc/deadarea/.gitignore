@@ -1,14 +1,23 @@
-raw
-processed
-root
+# External data and generated products
+/TPCMON
+/onlmon
+/DeadAnalysis
+/out
+/log
+/err
+
+# ROOT generated files
+*.root
+*_C.so
+*_C.d
+*_C_ACLiC_dict*
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Temporary files and editor backups
 *.jnk
+*.tmp
 *~
 \#*\#
-out
-log
-err
-__pycache__
-setup_local.csh
-archive
-elink_analysis
-*.tmp

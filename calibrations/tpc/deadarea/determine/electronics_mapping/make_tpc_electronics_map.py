@@ -15,13 +15,13 @@ def main():
         inverse_fee[fee_m] = fee
     assert all(FEE_TRANSFORM[inverse_fee[m]] == m for m in range(26))
 
-    output = Path(__file__).with_name('tpc_electronics_map.csv')
+    output = Path(__file__).resolve().parents[2] / 'tpc_electronics_map.csv'
     fields = ('ebdc', 'poms_server_0', 'poms_server_1', 'root_bin', 'poms_x',
               'fee', 'fee_m', 'fee_channel', 'sampa', 'sampa_channel',
               'group8', 'channel_in_group8', 'side', 'sector')
     n = 0
     with output.open('w', newline='') as fp:
-        writer = csv.writer(fp)
+        writer = csv.writer(fp, lineterminator='\n')
         writer.writerow(fields)
         for ebdc in range(24):
             side = 1 if ebdc < 12 else 0
