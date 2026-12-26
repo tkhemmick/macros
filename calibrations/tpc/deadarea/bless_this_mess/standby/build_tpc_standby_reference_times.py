@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 
 CANDIDATE_FILE = "tpc_standby_intervals.json"
-RAW_DIR = "raw/standby"
+RAW_DIR = "../../../raw/standby"
 OUTPUT_FILE = "tpc_standby_reference_times.json"
 
 STEP_SECONDS = 300
