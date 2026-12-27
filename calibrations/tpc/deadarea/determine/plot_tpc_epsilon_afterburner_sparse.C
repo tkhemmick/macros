@@ -45,7 +45,7 @@ double median(std::vector<double> v) {
 }
 }
 
-void plot_tpc_epsilon_afterburner_sparse(int run=79513, const char* mapfile="../tpc_electronics_with_cdb.csv", const char* directory="../TPCMON") {
+void plot_tpc_epsilon_afterburner_sparse(int run=79513, const char* mapfile="../tpc_electronics_with_cdb.csv", const char* directory="../TPCMON", bool applyHalfSectorCorrection=true) {
   double LEFT     = 0.70;
   double RIGHT    = 1./LEFT;
   double FRACTION = .70;
@@ -249,8 +249,8 @@ void plot_tpc_epsilon_afterburner_sparse(int run=79513, const char* mapfile="../
     }
     result.fraction=result.total?double(result.inBand)/result.total:0;
     result.accepted=bestBin>0&&result.total>0&&result.fraction>=FRACTION;
-    if(result.accepted)result.correction=1./result.peak;
-    const char* status=result.accepted?"PASS":
+    if(result.accepted && applyHalfSectorCorrection)result.correction=1./result.peak;
+    const char* status=!applyHalfSectorCorrection?"DISABLED":result.accepted?"PASS":
       (bestBin<0?"FAIL_NO_PEAK":"FAIL_BAND");
     normCsv<<run<<','<<s<<','<<sec<<','<<e<<','<<server<<','<<always[e][k]<<','
       <<result.total<<','<<result.peak<<','<<result.peakCount<<','
@@ -274,7 +274,7 @@ void plot_tpc_epsilon_afterburner_sparse(int run=79513, const char* mapfile="../
   std::array<std::unique_ptr<TH1>,24> response;
   for(int e=0;e<24;++e){
     for(int k=0;k<2;++k)
-      if(norm[e][k].accepted)halfResponse[e][k]->Scale(norm[e][k].correction);
+      if(applyHalfSectorCorrection && norm[e][k].accepted)halfResponse[e][k]->Scale(norm[e][k].correction);
     response[e].reset(dynamic_cast<TH1*>(halfResponse[e][0]->Clone(Form("response_ebdc%02d",e))));
     response[e]->Add(halfResponse[e][1].get());
   }
@@ -841,8 +841,8 @@ void plot_tpc_epsilon_afterburner_sparse(int run=79513, const char* mapfile="../
       }
       TLatex annotation;
       annotation.SetNDC(true);annotation.SetTextSize(.048);
-      annotation.SetTextColor(result.accepted?kGreen+2:kRed+1);
-      annotation.DrawLatex(.32,.82,Form("%s  f=%.3f",result.accepted?"PASS":"FAIL",result.fraction));
+      annotation.SetTextColor(!applyHalfSectorCorrection?kBlack:result.accepted?kGreen+2:kRed+1);
+      annotation.DrawLatex(.32,.82,Form("%s  f=%.3f",!applyHalfSectorCorrection?"DISABLED":result.accepted?"PASS":"FAIL",result.fraction));
       annotation.SetTextColor(kBlack);
       annotation.DrawLatex(.32,.75,Form("peak=%.3f",result.peak));
     }

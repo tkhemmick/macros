@@ -45,12 +45,15 @@ set directories = ( \
     onlmon \
     onlmon/csv \
     onlmon/root \
+    onlmon/pdf \
     onlmon/monitor_stats \
     DeadAnalysis \
     DeadAnalysis/CDB_Files \
     out \
     err \
     log \
+    recalibrate/synthetic_TPCMON \
+    recalibrate/workspace \
 )
 
 # Create and verify each required directory.
@@ -86,6 +89,8 @@ set links = ( \
     out \
     err \
     log \
+    recalibrate/synthetic_TPCMON \
+    recalibrate/workspace \
 )
 
 # Establish symbolic links without replacing existing files.
