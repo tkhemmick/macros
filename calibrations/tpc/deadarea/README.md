@@ -1,230 +1,309 @@
-# TPC Conditions
+# sPHENIX TPC Dead-Channel Calibration
 
-The `TpcConditions` package provides event-by-event access to TPC operating
-conditions stored in the sPHENIX Conditions Database (CDB).
+## Overview
 
-`TpcConditionsReco` retrieves the `TPC_CONDITIONS` payload for the current
-run and uses the event BCO to select the most recent conditions record at or
-before the event.  The resulting conditions are made available to other
-Fun4All modules through a transient `TpcConditions` object on the node tree.
+This directory contains the software used to determine, validate, and improve the dead-channel calibrations for the sPHENIX Time Projection Chamber.
 
-The `TpcConditions` object is a `PHDataNode` and is intended only for
-communication between reconstruction modules.  It is not intended to be
-written to an output DST.
+The calibration identifies unreliable TPC channels so that their hits can be removed before clustering and track reconstruction. The corresponding reconstruction subsystem, `TpcHitPruner`, resides in the `TpcConditions` package of the sPHENIX coresoftware repository.
 
-## Event Selection
+The software is organized into three complementary operational procedures:
 
-Two flags describe whether the TPC had recovered from an HV trip:
+- **Determination:** Generation of dead-channel calibrations from online monitoring information.
+- **Validation:** Independent evaluation of existing calibrations using hit occupancy measured during offline reconstruction.
+- **Recalibration:** Generation of new or replacement calibrations using offline reconstruction occupancy.
 
-- `FieldOK` indicates that the complete GEM/transfer-gap voltage stack has
-  recovered the proper total voltage required for the TPC drift field.
-- `GainOK` indicates that the GEMs have recovered their appropriate operating
-  voltages.
+The determination procedure reproduces the historical calibrations. The validation and recalibration procedures provide mechanisms for improving calibration quality and recovering runs for which the original determination was unsuccessful.
 
-`TpcConditionsReco` returns `Fun4AllReturnCodes::ABORTEVENT` if either
-`FieldOK` or `GainOK` is false.
+## Directory organization
 
-## Available Conditions
+| Directory | Purpose |
+|---|---|
+| `determine/` | Original dead-channel determination and CDB payload generation. |
+| `determine/run_selection/` | Run selection, input availability, duration accounting, and completion checks. |
+| `determine/run_selection/cad/` | CAD luminosity-counting history and run-to-store mapping. |
+| `validate/` | Reconstruction-based validation of dead-channel calibrations and hit pruning. |
+| `recalibrate/` | Occupancy-based generation of new or replacement calibrations. |
+| `bless_this_mess/` | Archived development software and historical investigations. |
 
-The following quantities are available for the current event:
+Each directory contains its own README describing the software, execution procedures, validation tests, and applicable limitations.
 
-- Gas temperature
-- Gas pressure
-- `FieldOK`
-- `GainOK`
-- Median G4 load current for all undamaged GEMs
-- Median G4 load current for the North side
-- Median G4 load current for the South side
-- Median G4 load current separately for R1, R2, and R3 on each side
+The `bless_this_mess/` directory is retained for historical reference. It is not part of the operational calibration procedure, and no operational software should depend upon its contents.
 
-The corresponding load-current accessors are:
+## Scientific approach
 
-```cpp
-get_LoadCurrent()   // all undamaged GEMs
-get_LoadNorth()     // North
-get_LoadSouth()     // South
+The TPC contains 158,976 physical tracking pads distributed among 24 side/sector combinations and 48 radial layers.
 
-get_LoadNR1()       // North R1
-get_LoadNR2()       // North R2
-get_LoadNR3()       // North R3
+Dead-channel determination uses relative channel occupancy, referred to as epsilon, together with the known organization of the TPC electronics and high-voltage systems.
 
-get_LoadSR1()       // South R1
-get_LoadSR2()       // South R2
-get_LoadSR3()       // South R3
+Channels are classified hierarchically:
+
+| Classification | CDB reason code | Description |
+|---|---:|---|
+| HV | 1 | Channels associated with an identified dead high-voltage stripe. |
+| FEE | 2 | Channels associated with an identified dead front-end electronics board. |
+| SAMPA | 4 | Channels associated with an identified dead SAMPA group. |
+| WTF | 0 | Residual individual low-response channels. |
+
+The hierarchical classification is important because channels belonging to a failed hardware group do not necessarily exhibit strictly zero measured occupancy. Noise and signals associated with neighboring functioning detector regions can produce apparent occupancy in otherwise unreliable channels.
+
+The calibration is therefore not simply a list of channels with zero occupancy.
+
+## Shared resources
+
+Files used by multiple operational procedures are maintained in this top-level directory to avoid inconsistent copies.
+
+### Electronics mapping
+
+- `tpc_electronics_map.csv`: Mapping between online monitoring histogram bins and TPC electronics addresses.
+- `tpc_electronics_with_cdb.csv`: Electronics mapping augmented with reconstruction layer and pad information.
+
+The mapping includes the conversion between electronics ordering and reconstruction pad ordering, including the reversal of sector-local pad ordering between the two TPC sides.
+
+The electronics mapping covers 159,744 electronics channel positions, of which 158,976 correspond to physical tracking pads.
+
+### Run lists
+
+| File | Number of runs | Description |
+|---|---:|---|
+| `alltpc_runlist_RUNDATABASE.txt` | 3413 | Original run database selection. |
+| `alltpc_runlist_CANDIDATES.txt` | 3382 | Candidates after exclusion of unsuitable TPC operating conditions. |
+| `alltpc_runlist_FILES_COMPLETE.txt` | 3202 | Candidates with all 48 online monitoring files present. |
+| `alltpc_runlist_FILES_INCOMPLETE.txt` | 180 | Candidates with incomplete online monitoring input. |
+| `alltpc_runlist_CDB.txt` | 3161 | Runs with successfully generated historical calibrations. |
+| `alltpc_runlist_PRUNED.txt` | 3160 | Historical physics run selection after removal of the Vernier scan run. |
+
+These lists document the historical calibration campaign. They should not be interpreted as immutable selections for all future physics analyses.
+
+### Supporting information
+
+- `BAD_RUNS.txt`: Historical run exclusions and their reasons.
+- `run_durations.csv`: Run beginning and ending times and durations.
+- `run_to_store.csv`: Association of runs with locally defined CAD luminosity-counting intervals.
+- `tpcmon_file_completeness.csv`: Online monitoring file availability for candidate runs.
+
+The CAD store mapping is a diagnostic resource. Store assignment is not itself a requirement for calibration generation.
+
+## Directory and environment setup
+
+The software is intended to execute within the sPHENIX computing environment at BNL.
+
+The required reconstruction libraries, ROOT, Python, database access, and input data must be available as appropriate for the selected procedure.
+
+The repository separates software and reference information from potentially large generated data products.
+
+From this directory, execute:
+
+```tcsh
+./setup_directories.csh /path/to/bulk/storage
 ```
 
-The load-current quantities are provided separately so that downstream
-calibrations may select the grouping appropriate to their application.
-No current-to-calibration conversion is performed by `TpcConditionsReco`.
+The setup script creates the required storage directories and symbolic links.
 
-## Using TpcConditions in a Fun4All Module
+Generated products are organized under locations including:
 
-A consumer can obtain the current-event conditions using the standard PHOOL
-node-tree lookup:
+- `onlmon/`
+- `DeadAnalysis/`
+- `out/`
+- `err/`
+- `log/`
+- `recalibrate/synthetic_TPCMON/`
+- `recalibrate/workspace/`
 
-```cpp
-#include <tpcconditions/TpcConditions.h>
+These generated products are excluded from Git.
 
-#include <phool/getClass.h>
-
-TpcConditions *conditions =
-    findNode::getClass<TpcConditions>(topNode, "TpcConditions");
-```
-
-The conditions can then be accessed directly:
-
-```cpp
-float temperature = conditions->get_Temperature();
-float pressure    = conditions->get_Pressure();
-
-bool fieldOK = conditions->get_FieldOK();
-bool gainOK  = conditions->get_GainOK();
-
-float load      = conditions->get_LoadCurrent();
-float loadNorth = conditions->get_LoadNorth();
-float loadSouth = conditions->get_LoadSouth();
-
-float loadNR1 = conditions->get_LoadNR1();
-float loadNR2 = conditions->get_LoadNR2();
-float loadNR3 = conditions->get_LoadNR3();
-
-float loadSR1 = conditions->get_LoadSR1();
-float loadSR2 = conditions->get_LoadSR2();
-float loadSR3 = conditions->get_LoadSR3();
-```
-
-`TpcConditionsReco` must be registered before modules that consume the
-`TpcConditions` node so that the conditions have been updated for the
-current event before they are used.
-
-## CDB Payload
-
-The conditions are stored in CDB under
+The `TPCMON` symbolic link provides access to the original online monitoring histograms. For historical processing at BNL, it points to:
 
 ```text
-TPC_CONDITIONS
+/sphenix/lustre01/sphnxpro/commissioning/online_monitoring/histograms/TPCMON
 ```
 
-Each payload contains a time history for one run.  The individual records
-are indexed internally by BCO.  For each event, `TpcConditionsReco` selects
-the latest conditions sample whose BCO is less than or equal to the event
-BCO.
+The original online monitoring files are treated as read-only input.
 
-The payload contains the gas temperature, gas pressure, TPC HV status flags,
-and individual GEM G4 currents used to calculate the load-current quantities.
+An example local environment configuration is provided in `setup_local.csh.example`.
 
-## TPC Hit Pruning (`TpcHitPruner`)
+Individual operational procedures should be executed from the directories specified in their respective READMEs.
 
-`TpcHitPruner` removes hits associated with channels identified as dead or
-unreliable by the TPC dead-channel calibration. It operates directly on the
-TPC hit sets in `TRKR_HITSET`, before clustering and track reconstruction.
-The pruning decision uses integer hit-set keys and pad indices, without
-coordinate transformations or floating-point calculations in the hit loop
-(other than optional QA histogram filling).
+## Operational workflow
 
-### Registration in Fun4All
+### 1. Determine
 
-Register the pruner after TPC hit unpacking and laser-event rejection, and
-before modules that consume the TPC hits for physics reconstruction.
+The original determination procedure uses online monitoring histograms to calculate relative channel occupancy.
 
-```cpp
-#include <tpcconditions/TpcHitPruner.h>
-R__LOAD_LIBRARY(libTpcConditions.so)
-```
+The principal stages are:
 
-```cpp
-auto *pruner = new TpcHitPruner();
-se->registerSubsystem(pruner);
-```
+1. Select candidate physics runs.
+2. Identify runs with unsuitable or unavailable TPC operating conditions.
+3. Determine online monitoring file availability.
+4. Construct the electronics-to-reconstruction mapping.
+5. Calculate and normalize relative channel occupancy.
+6. Identify dead HV stripes, FEE boards, SAMPA groups, and residual individual channels.
+7. Generate sparse dead-channel lists.
+8. Generate and validate CDB payloads.
 
-Here `se` is the Fun4All server. Configure the usual CDB global tag and
-`TIMESTAMP` before initializing the run.
+The determination software includes batch-processing facilities and utilities for verifying the completeness and reproducibility of the calibration campaign.
 
-### Dead-channel calibration
+See [determine/README.md](determine/README.md).
 
-The calibration is retrieved through `CDBInterface` under the name
+### 2. Validate
 
-```text
-TPC_DEADCHANNELMAP
-```
+The `TpcHitPruner` reconstruction subsystem removes hits associated with channels identified in the dead-channel calibration.
 
-The payload identifies channels by side, sector, layer and pad, and includes
-the reason for masking, the relative occupancy (epsilon), and a BCO key.
-The reason codes are 1 (HV), 2 (FEE), 4 (SAMPA), and 0 (other low-response
-channels). Pad indices use reconstruction conventions, not raw electronics
-channel ordering.
+The subsystem operates directly on integer hit-set keys and pad indices in `TRKR_HITSET`, after TPC hit unpacking and laser-event rejection and before clustering.
 
-The currently validated calibration is run-integrated (BCO key zero).
-The implementation also provides for BCO-dependent masks using aligned
-BCO buckets of width 2^29 clock ticks, with key zero as the fallback mask.
-Production of time-dependent calibrations and validation of their use are
-future work.
+Occupancy histograms collected BEFORE and AFTER pruning serve two purposes:
 
-### Occupancy QA
+- Verify that the reconstruction subsystem removes exactly the hits specified by the calibration.
+- Independently evaluate the agreement between the existing calibration and the observed detector response.
 
-Occupancy histogramming is enabled by default. For each of the 24 TPC
-side/sector combinations, two histograms record hit occupancy as a function
-of sector-local pad and layer, before and after pruning. The histograms
-are registered with the standard Fun4All QA histogram manager.
+The validation software compares the measured occupancy with the calibration epsilon and identifies channel-level discrepancies.
 
-The BEFORE histograms retain the information needed to evaluate and improve
-the calibration; the AFTER histograms permit independent verification of
-which hits were removed. The metadata histogram records the run, segment,
-number of processed events, number of removed hits, and number of events
-without calibration. A named object records the CDB payload path.
+The BEFORE occupancy is retained independently of the pruning decision, allowing the calibration to be evaluated without bias from its own application.
 
-For specialized jobs that do not require occupancy QA, histogramming may
-be disabled before run initialization:
+When no calibration is available, `TpcHitPruner` continues with an empty mask and forces occupancy histogramming on. This permits collection of the information needed to generate a calibration.
 
-```cpp
-pruner->set_save_occupancy(false);
-```
+See [validate/README.md](validate/README.md).
 
-Keeping occupancy QA enabled is recommended for production. The steering
-macro must save the QA histogram manager after `se->End()` using the normal
-QA output mechanism. If the decision to save QA depends on the pruner's
-occupancy setting, query `pruner->get_save_occupancy()` after initialization
-rather than relying on the original requested setting.
+### 3. Recalibrate
 
-### Missing calibration
+The recalibration procedure translates the BEFORE occupancy histograms into synthetic online monitoring histograms.
 
-If the CDB lookup returns an empty payload path, the pruner issues a warning,
-continues with an empty mask, and forces occupancy QA on. No hits are removed.
-The `EventsWithoutCalibration` metadata bin records the affected event count.
-This allows reconstruction and diagnostic data collection to proceed without
-silently treating the run as calibrated for physics analysis.
+This allows the original dead-channel determination software to be reused without developing a second independent classification algorithm.
 
-A nonempty but invalid calibration payload is an error, rather than an
-ordinary missing-calibration case. The missing-calibration fallback does not
-itself write a QA file; the steering macro remains responsible for saving it.
+The synthetic input has unity `Channels_Always` normalization, and the online-monitoring-specific half-sector correction is disabled.
 
-### Standalone test and analysis
+The remaining hierarchical classification and CDB generation procedures are unchanged.
 
-The companion macros in the sPHENIX macros repository are
-`Fun4All_TpcHitPruner.C` and `Analyze_TpcHitPruner.C`. The former runs the
-pruner on unpacked TPC data and saves its QA output; the latter compares the
-measured occupancies with the CDB calibration and checks the pruning result.
+The recalibration products are stored independently of the original calibration products.
 
-For example, from the directory containing the macros:
+Recalibration can be used to:
 
-```sh
-root -l -b -q 'Fun4All_TpcHitPruner.C(1000,79513,0)'
-root -l -b -q 'Analyze_TpcHitPruner.C("TpcHitPruner_79513_0_qa.root","TpcHitPrunerAnalysis_QA.root")'
-```
+- Generate calibrations for previously uncalibrated runs.
+- Improve existing calibrations when reconstruction identifies significant discrepancies.
+- Investigate changes in detector response.
 
-The example requires accessible input data, the installed reconstruction
-libraries, and an appropriate CDB global tag. The analysis produces ROOT
-histograms, plots, and channel-level discrepancy reports. It supports both
-normal calibrated QA files and missing-calibration QA files. In the latter
-case, unity is used as a diagnostic proxy for the unknown CDB epsilon, not
-as a measurement of channel efficiency.
+See [recalibrate/README.md](recalibrate/README.md).
 
-The current standalone analysis is intended for a single run-integrated
-mask and single-segment QA output. Interpretation of merged metadata and
-mixed or time-dependent calibration samples requires further development.
+## Historical run accounting
 
-### Current scope
+The original run database selection contained 3,413 runs.
 
-The real-data path has been tested with run-integrated dead-channel maps,
-including a deliberately forced empty calibration response. Simulation-mode
-detection and validation of the simulation path remain to be completed.
+Of these, 31 were excluded based on TPC operating conditions:
+
+- 8 runs without the required Grafana records.
+- 23 runs with the TPC at standby voltage.
+
+This left 3,382 calibration candidates.
+
+Of the candidate runs:
+
+- 180 had incomplete online monitoring input.
+- 41 had complete online monitoring input but unsuccessful dead-channel determination.
+- 3,161 had successful calibration generation.
+
+One additional run, corresponding to a Vernier scan, was retained in the calibration collection but removed from the historical physics run selection.
+
+The historical calibration campaign therefore successfully calibrated approximately 93.5% of the candidate runs by run count.
+
+The 221 unsuccessful calibration candidates represent potential targets for occupancy-based recalibration.
+
+The 31 runs excluded because of unavailable or unsuitable TPC operating conditions constitute a fundamentally different category. Recovering their dead-channel calibrations would not recover the operating-condition information required for reliable physics reconstruction.
+
+These 31 runs are not included in the proposed calibration recovery campaign.
+
+## Validation and reproducibility
+
+The reorganized software was tested against the original calibration campaign using an independent repository checkout and separate bulk storage.
+
+The original calibration products were preserved throughout the tests.
+
+### Historical determination
+
+| Test | Result |
+|---|---|
+| Run database selection | All 3413 runs reproduced. |
+| Candidate run selection | All 3382 runs reproduced. |
+| Online monitoring completeness | All candidate classifications reproduced. |
+| Run duration accounting | Historical results reproduced exactly. |
+| CAD store mapping | Historical mapping reproduced exactly. |
+| Electronics mapping | Historical mapping reproduced exactly. |
+| Successful determination | All 3161 runs reproduced. |
+| Unsuccessful determination with complete input | All 41 historical failures reproduced. |
+| Determination CSV comparison | All 31,610 files byte-identical. |
+| CDB payload comparison | All 3161 payloads passed. |
+| CDB channel records compared | 68,969,243 records. |
+
+The CDB comparison verified the payload tree structure, record counts, and individual stored values. ROOT file byte identity was not required.
+
+### Reconstruction validation
+
+The reconstruction validation procedure was demonstrated using run 79513, segment 0.
+
+| Quantity | Result |
+|---|---:|
+| Processed events | 989 |
+| BEFORE hits | 196,705,933 |
+| AFTER hits | 194,772,945 |
+| Removed hits | 1,932,988 |
+| Channel-level pruning violations | 0 |
+
+The comparison verified the correct relationship between the reconstruction pad ordering and the calibration channel addresses.
+
+Tests of relative pad offsets independently established that zero offset gives substantially better agreement than either a positive or negative one-pad displacement.
+
+The validation software also supports occupancy collected in the absence of a calibration.
+
+### Recalibration validation
+
+The complete recalibration procedure was demonstrated using the BEFORE occupancy from run 79513.
+
+| Classification | Original | Recalibrated |
+|---|---:|---:|
+| HV | 9824 | 9824 |
+| FEE | 7472 | 7728 |
+| SAMPA | 384 | 448 |
+| WTF | 3552 | 3189 |
+| Total | 21232 | 21189 |
+
+All 17,680 channels originally classified as HV, FEE, or SAMPA failures retained exactly their original classification.
+
+The original and recalibrated masks agreed on mask membership for 99.312% of all physical tracking pads.
+
+The automated recalibration procedure completed in 25.22 seconds, excluding the initial reconstruction required to collect occupancy.
+
+All ten CSV files produced by the automated procedure were byte-identical to those produced by the corresponding manual procedure.
+
+The modified determination macro was also tested with its original online monitoring input and default normalization settings. All ten CSV files for run 79513 remained byte-identical to the historical products.
+
+## Present limitations
+
+The historical determination has undergone a complete regression test across the original calibration collection.
+
+The reconstruction validation and recalibration procedures have undergone detailed tests but have not yet been exercised across the complete run population.
+
+In particular:
+
+- The minimum occupancy statistics required for reliable recalibration remain to be established.
+- Automatic discrepancy-based recalibration recommendations require empirical thresholds derived from production data.
+- The recalibration procedure has been demonstrated for one run and one reconstruction segment.
+- The newly generated calibration has passed payload validation but has not yet been tested in a subsequent reconstruction pass.
+- Interpretation of merged QA metadata requires further development.
+- Production and validation of time-dependent dead-channel calibrations remain future work.
+- Simulation-specific application of run-dependent dead-channel calibrations requires further development and validation.
+
+A successful software validation does not independently establish the physics quality of every calibration.
+
+## Future production strategy
+
+The intended production strategy is to retain BEFORE and AFTER occupancy information from `TpcHitPruner` during reconstruction.
+
+This information will permit systematic monitoring of calibration quality without requiring a separate full reconstruction campaign solely for calibration validation.
+
+Runs with missing calibrations can be processed to collect BEFORE occupancy and subsequently recalibrated.
+
+Runs with existing calibrations can be evaluated using the same information, allowing recalibration to be targeted where it is scientifically justified.
+
+The immediate recovery objective is to investigate the 221 candidate runs for which the historical calibration procedure was unsuccessful.
+
+A second important objective is the consistent application of run-dependent detector acceptance in simulation. This is particularly important for physics measurements requiring absolute efficiency corrections.
+
+The eventual goal is a unified calibration framework in which online monitoring provides the initial calibration, offline reconstruction provides independent validation, and occupancy-based recalibration provides a mechanism for recovery and improvement.
