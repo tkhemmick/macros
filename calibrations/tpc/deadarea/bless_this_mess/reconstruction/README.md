@@ -27,3 +27,13 @@ This provides a direct means of examining the effect of the calibration and iden
 The operational reconstruction and validation macros are maintained in the `validate` directory.
 
 The preliminary reconstruction macro retained here has been superseded by that machinery and is not required for its execution.
+
+### Analyze_TpcDiscrepancyGeometry.C
+
+Specialized investigation of the spatial distribution of Type B calibration discrepancies in runs 79512 and 79513.
+
+The macro examines selected pad ranges in Side 1, Regions 1 and 3, and produces sector-versus-layer, pad-versus-sector, and pad-versus-layer histograms.
+
+This investigation was useful in identifying localized patterns of inefficient channels during the development of the dead-channel calibration.
+
+The macro contains hardcoded run numbers, pad ranges, and historical input filenames. It is retained for historical reference only and is not required for validation or recalibration. Its input paths have deliberately not been updated.

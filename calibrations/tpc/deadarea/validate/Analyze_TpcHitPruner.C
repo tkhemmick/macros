@@ -21,6 +21,8 @@
 #include <string>
 #include <vector>
 
+const double recalibrationThreshold = 1.0;
+
 namespace PrunerAnalysis {
 int pads(int l) { return l<23 ? 94 : l<39 ? 128 : 192; }
 struct Channel { double before=0, after=0, eps=1; int reason=-1; };
@@ -33,10 +35,13 @@ double median(std::vector<double> v) {
 void require(bool ok,const char* msg) { if(!ok) throw std::runtime_error(msg); }
 }
 
-void Analyze_TpcHitPruner(const char* input="TpcHitPruner_79513_0.root",
-                          const char* output="TpcHitPrunerAnalysis.root") {
+void Analyze_TpcHitPruner(const char* input="TpcHitPruner_79513_0_qa.root",
+                          const char* output="TpcHitPrunerAnalysis.root",
+                          double minMedianOccupancy=100.) {
  using namespace PrunerAnalysis;
  try {
+  require(std::isfinite(recalibrationThreshold) && recalibrationThreshold>=0 && recalibrationThreshold<=1,"Invalid threshold");
+  require(std::isfinite(minMedianOccupancy) && minMedianOccupancy>0,"Invalid minimum occupancy");
   std::unique_ptr<TFile> f(TFile::Open(input,"READ"));
   require(f && !f->IsZombie(),"Cannot open occupancy file");
    const bool managed = f->Get<TH1D>("h_TpcHitPruner_Metadata") != nullptr;
@@ -190,6 +195,62 @@ void Analyze_TpcHitPruner(const char* input="TpcHitPruner_79513_0.root",
     if(e>0.8 && b>0.8 && reason!=-1) return 2;
     return -1;
   };
+  // Independent zero-offset assessment, including all sectors.
+  struct Assessment { long eligible=0, evaluated=0, lowStats=0, a=0, b=0, c=0; };
+  Assessment assessment[2][3]{}, overall;
+  for(int side=0;side<2;++side) for(int layer=7;layer<=54;++layer) {
+    auto& st=assessment[side][(layer-7)/16];
+    double mb=medB.GetBinContent(layer-6,side+1);
+    const auto& row=grid[side][layer-7];
+    int n=pads(layer);
+    for(size_t p=0;p<row.size();++p) {
+      int local=p%n;
+      if(local<2 || local>=n-2) continue;
+      ++st.eligible;
+      if(mb<minMedianOccupancy) ++st.lowStats;
+      const auto& c=row[p];
+      if(noCalibration || mb<minMedianOccupancy || !std::isfinite(c.eps)) continue;
+      ++st.evaluated;
+      int t=kind(c.eps,c.before/mb,c.reason);
+      if(t==0) ++st.a;
+      if(t==1) ++st.b;
+      if(t==2) ++st.c;
+    }
+  }
+  auto fraction=[](const Assessment& st) {
+    return st.evaluated ? double(st.a+st.b+st.c)/st.evaluated : -1.;
+  };
+  auto recommendation=[&](const Assessment& st) {
+    if(noCalibration) return 1;
+    if(bad!=0 || totalB-totalA!=removed || !st.evaluated) return -1;
+    if(fraction(st)>=recalibrationThreshold) return 1;
+    return st.lowStats ? -1 : 0;
+  };
+  auto statusName=[](int v) { return v==1?"YES":v==0?"NO":"INDETERMINATE"; };
+  std::ostringstream assessmentReport;
+  assessmentReport<<std::setprecision(9)
+    <<"\nRecalibration assessment: zero offset, safe pads, all sectors\n"
+    <<"Threshold fraction: "<<recalibrationThreshold<<"; minimum layer median: "<<minMedianOccupancy<<"\n"
+    <<"Nonfinite CDB epsilon excluded; fraction -1 means no evaluated channels.\n"
+    <<"Side Region Eligible Evaluated LowStatistics A B C Fraction Recommendation\n";
+  bool anyYes=false, anyUnknown=false;
+  auto printAssessment=[&](const Assessment& st) {
+    int status=recommendation(st);
+    anyYes|=status==1; anyUnknown|=status==-1;
+    assessmentReport<<st.eligible<<' '<<st.evaluated<<' '<<st.lowStats<<' '
+      <<st.a<<' '<<st.b<<' '<<st.c<<' '<<fraction(st)<<' '<<statusName(status)<<'\n';
+  };
+  for(int side=0;side<2;++side) for(int reg=0;reg<3;++reg) {
+    const auto& st=assessment[side][reg];
+    overall.eligible+=st.eligible; overall.evaluated+=st.evaluated;
+    overall.lowStats+=st.lowStats; overall.a+=st.a; overall.b+=st.b; overall.c+=st.c;
+    assessmentReport<<side<<' '<<reg+1<<' '; printAssessment(st);
+  }
+  assessmentReport<<"Overall "; printAssessment(overall);
+  int finalStatus=anyYes?1:anyUnknown?-1:0;
+  assessmentReport<<"Recalibration recommended (overall or any region): "<<statusName(finalStatus)<<'\n';
+  std::cout<<assessmentReport.str();
+  report<<assessmentReport.str();
   auto reasonName=[&](int r){return names[r==-1?0:r==0?1:r==1?2:r==2?3:4];};
   struct Scan { long a=0,b=0,c=0,compared=0,finite=0; };
   Scan scan[2][3][3]{};
@@ -256,6 +317,24 @@ void Analyze_TpcHitPruner(const char* input="TpcHitPruner_79513_0.root",
   TParameter<int>("CalibrationAvailable",!noCalibration).Write();
   TParameter<Long64_t>("PruningViolations",bad).Write();
   TParameter<int>("BookkeepingPass",totalB-totalA==removed).Write();
+  TParameter<double>("RecalibrationThreshold",recalibrationThreshold).Write();
+  TParameter<double>("RecalibrationMinMedianOccupancy",minMedianOccupancy).Write();
+  TParameter<int>("RecalibrationRecommended",finalStatus).Write();
+  auto writeAssessment=[&](const char* label,const Assessment& st) {
+    TParameter<Long64_t>(Form("Recalibration_%s_Eligible",label),st.eligible).Write();
+    TParameter<Long64_t>(Form("Recalibration_%s_Evaluated",label),st.evaluated).Write();
+    TParameter<Long64_t>(Form("Recalibration_%s_LowStatistics",label),st.lowStats).Write();
+    TParameter<Long64_t>(Form("Recalibration_%s_A",label),st.a).Write();
+    TParameter<Long64_t>(Form("Recalibration_%s_B",label),st.b).Write();
+    TParameter<Long64_t>(Form("Recalibration_%s_C",label),st.c).Write();
+    TParameter<double>(Form("Recalibration_%s_Fraction",label),fraction(st)).Write();
+    TParameter<int>(Form("Recalibration_%s_Status",label),recommendation(st)).Write();
+  };
+  writeAssessment("Overall",overall);
+  for(int side=0;side<2;++side) for(int reg=0;reg<3;++reg) {
+    std::string label="Side"+std::to_string(side)+"_R"+std::to_string(reg+1);
+    writeAssessment(label.c_str(),assessment[side][reg]);
+  }
   gStyle->SetOptStat(0);
   auto* canvas=new TCanvas("cPrunerCorrelations","TPC pruner correlations",1400,650); canvas->Divide(2,1);
   canvas->cd(1); gPad->SetLogz(); gPad->SetRightMargin(.15); h1->DrawCopy("COLZ");

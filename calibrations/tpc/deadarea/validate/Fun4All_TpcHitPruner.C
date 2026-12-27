@@ -201,6 +201,10 @@ void Fun4All_TpcHitPruner(
 
   const int runstatus = se->run(nEvents > 0 ? nEvents + nSkip : 0);
   const int endstatus = se->End();
+
+  std::cout << "Fun4All run status: " << runstatus << std::endl;
+  std::cout << "Fun4All End status: " << endstatus << std::endl;
+  
   if (pruner->get_save_occupancy()) QA_Output(qaFile);
   se->PrintTimer();
   delete se;
