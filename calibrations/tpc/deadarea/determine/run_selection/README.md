@@ -211,3 +211,95 @@ Validation was performed on phnxuser01 on December 26, 2026.
 All tested historical run-selection tables were reproduced byte for byte.
 
 The remaining validation task is to reproduce the historical dead-channel analysis completion results.
+## Verification of dead-channel analysis completion
+
+After the full afterburner production has finished, execute
+the following command from this directory:
+
+    python3 check_completion.py
+
+The script independently determines which candidate runs
+have successfully completed dead-channel analysis.
+
+A successful analysis requires:
+
+- A run summary CSV containing exactly one data row.
+- A run number matching the summary filename.
+- A status of COMPLETE.
+- A corresponding nonempty dead-channel detail CSV.
+
+The script distinguishes incomplete OnlMon input from
+failed dead-channel analysis. CAD store assignment is
+retained as a diagnostic but is not a requirement for
+successful calibration.
+
+### Output files
+
+All output files are written to
+`../../onlmon/monitor_stats/`.
+
+| Filename | Description |
+|---|---|
+| completed_runs.txt | Runs with valid completion records |
+| failed_analysis.txt | Runs with complete OnlMon input but unsuccessful analysis |
+| incomplete_input.txt | Candidate runs lacking complete OnlMon input |
+| missing_completion.txt | CAD-mapped runs without successful analysis |
+| unexpected_completion.txt | Successful analyses outside the complete-input run list |
+| recovery_candidates.txt | All candidate runs without successful calibration |
+
+Each output file contains a numerically sorted list of
+run numbers, one per line.
+
+### Validation results
+
+On December 27, 2026, the completion checker was executed
+following a full afterburner production from a clean
+repository checkout.
+
+| Category | Number of runs |
+|---|---:|
+| Candidate runs | 3382 |
+| Complete OnlMon input | 3202 |
+| Incomplete OnlMon input | 180 |
+| Successful analyses | 3161 |
+| Failed analyses | 41 |
+| Unexpected completions | 0 |
+| CAD-mapped runs | 3379 |
+| Mapped but not completed | 221 |
+| Completed but not mapped | 3 |
+
+Execution required 12.08 seconds and returned exit status 0.
+
+The following independent comparisons all returned
+exit status 0:
+
+- completed_runs.txt against the historical
+  alltpc_runlist_CDB.txt.
+- failed_analysis.txt against the run list independently
+  derived from failed Condor jobs in cluster 214551.
+- incomplete_input.txt against the historical
+  alltpc_runlist_FILES_INCOMPLETE.txt.
+
+All three comparisons were byte-for-byte comparisons.
+
+### Candidates for offline recalibration
+
+The generated recovery_candidates.txt contains 221 runs:
+
+- 180 runs with incomplete OnlMon input.
+- 41 runs with complete OnlMon input but failed analysis.
+
+These runs are candidates for recovering dead-channel
+calibrations using occupancy histograms generated during
+offline reconstruction.
+
+The 31 runs excluded earlier because of missing Grafana
+records or TPC standby voltage are not included in this
+recovery list. Their exclusion concerns detector operating
+conditions rather than dead-channel calibration alone.
+
+The completion checker verifies the presence and basic
+validity of analysis products. It does not independently
+verify the scientific contents of the dead-channel maps.
+EOF
+

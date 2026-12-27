@@ -1,8 +1,7 @@
 Universe           = vanilla
-Initialdir = $(SUBMIT_DIR)
-Executable         = $(Initialdir)/ProduceCDB.sh
-Output             = $(Initialdir)/../out/DeadCDB_$(process).out
-Error              = $(Initialdir)/../err/DeadCDB_$(process).err
+Executable         = ProduceCDB.sh
+Output             = ../out/DeadCDB_$(process).out
+Error              = ../err/DeadCDB_$(process).err
 Log                = /tmp/DeadCDB_$(process).log
 PeriodicHold       = (NumJobStarts>=1 && JobStatus == 1)
 request_cpus       = 1
